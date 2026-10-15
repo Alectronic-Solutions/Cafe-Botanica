@@ -3,19 +3,8 @@ import { Fraunces, Space_Mono } from "next/font/google";
 import "./globals.css";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import {
-  cafeName,
-  cafeAddress,
-  cafeCity,
-  cafeRegion,
-  cafePostal,
-  cafeCountry,
-  cafePhone,
-  siteOrigin,
-  siteUrl,
-  established,
-  hours,
-} from "@/data/botanica";
+import { cafeName, siteOrigin, siteUrl } from "@/data/botanica";
+import DemoNotice from "./DemoNotice";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -42,6 +31,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   alternates: { canonical: siteUrl },
+  // Fictional business: keep it out of search (see DemoNotice).
+  robots: { index: false, follow: false },
   icons: {
     icon: `${basePath}/favicon.svg`,
     shortcut: `${basePath}/favicon.svg`,
@@ -70,32 +61,6 @@ export const metadata: Metadata = {
   },
 };
 
-function buildJsonLd() {
-  const openingHours = hours.schedule
-    .filter((d) => d.open && d.close)
-    .map((d) => `${d.day} ${d.open}-${d.close}`);
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "CafeOrCoffeeShop",
-    name: cafeName,
-    foundingDate: String(established),
-    url: siteUrl,
-    telephone: cafePhone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: cafeAddress,
-      addressLocality: cafeCity,
-      addressRegion: cafeRegion,
-      postalCode: cafePostal,
-      addressCountry: cafeCountry,
-    },
-    openingHours,
-    servesCuisine: ["Coffee", "Bakery", "Breakfast", "Lunch"],
-    priceRange: "$$",
-  };
-}
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -116,10 +81,6 @@ export default function RootLayout({
             __html: "document.documentElement.classList.add('js')",
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()) }}
-        />
       </head>
       <body className="min-h-full flex flex-col">
         <a
@@ -133,6 +94,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <DemoNotice />
       </body>
     </html>
   );
