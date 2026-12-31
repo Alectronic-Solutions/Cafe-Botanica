@@ -9,8 +9,8 @@ const CATEGORY_PHOTOS: Record<
 > = {
   Morning:    { src: "/photos/gallery-espresso.jpg", alt: "Espresso pulled short at the bar",    caption: "Bar service",        width: 900, height: 1184 },
   Midday:     { src: "/photos/gallery-table.jpg",   alt: "Table two before the midday service", caption: "Table two, before service",  width: 900, height: 600 },
-  Bakery:     { src: "/photos/gallery-buns.jpg",    alt: "Cardamom buns cooling",              caption: "Baked overnight",            width: 900, height: 600 },
-  Botanicals: { src: "/photos/gallery-herbs.jpg",   alt: "Herbs before harvest",                caption: "Greenhouse Row",             width: 900, height: 600 },
+  Bakery:     { src: "/photos/gallery-pie.jpg",    alt: "Apple crumble pie with one slice gone",              caption: "Apple crumble pie",            width: 900, height: 600 },
+  Botanicals: { src: "/photos/gallery-east-wall.jpg", alt: "Broad green leaves in front of the east wall", caption: "East wall, summer light", width: 900, height: 1260 },
 };
 
 function DotLeader() {

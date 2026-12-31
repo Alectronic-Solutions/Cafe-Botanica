@@ -1,6 +1,5 @@
 import { clock, span } from "@/lib/clock";
-import Link from "next/link";
-import { gatherings, hours } from "@/data/botanica";
+import { hours, nextGatherings } from "@/data/botanica";
 import RevealOnScroll from "./RevealOnScroll";
 
 function formatDate(iso: string): { day: string; month: string; weekday: string } {
@@ -21,10 +20,9 @@ interface GatheringsProps {
 }
 
 export default function Gatherings({ heading = "Gatherings", showHours = true }: GatheringsProps) {
-  // The site is a static export: this runs at build time, so dated events drop
-  // off on the next deploy after they pass.
-  const today = new Date().toISOString().slice(0, 10);
-  const upcoming = gatherings.filter((g) => g.date >= today);
+  // The site is a static export: this runs at build time, so each deploy prints
+  // the next three evenings.
+  const upcoming = nextGatherings(new Date());
 
   return (
     <section id="gatherings" className="mx-auto max-w-6xl overflow-x-clip px-6">
@@ -38,7 +36,6 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
             </div>
           </RevealOnScroll>
 
-          {upcoming.length > 0 ? (
             <ul>
               {upcoming.map((g, i) => {
                 const { day, month, weekday } = formatDate(g.date);
@@ -64,7 +61,7 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
                     <div className="min-w-0 flex-1">
                       <h3 className="font-mono text-body font-bold">{g.title}</h3>
                       <p className="mt-1 font-mono text-caption text-espresso/80 tabular-nums">
-                        {clock(g.time)}, {g.seats} seats
+                        {clock(g.time)}, {g.seats} seats, ${g.price} each
                       </p>
                       <p className="mt-2 font-mono text-body-sm leading-relaxed text-espresso/80">
                         {g.detail}
@@ -74,15 +71,6 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
                 );
               })}
             </ul>
-          ) : (
-            <p className="border-b border-espresso/20 py-8 text-center font-mono text-body leading-relaxed text-espresso/80 md:text-left">
-              Nothing on the calendar yet.{" "}
-              <Link href="/contact" className="underline underline-offset-4 hover:text-terracotta-deep">
-                Write to us
-              </Link>{" "}
-              and we will hold you a seat at the next one.
-            </p>
-          )}
         </div>
 
         {showHours && (

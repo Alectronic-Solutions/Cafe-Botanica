@@ -53,10 +53,10 @@ export default function About() {
             <div className="col-span-1 md:col-span-5">
               <div className="mx-auto max-w-sm overflow-hidden border border-espresso md:max-w-none" style={{ aspectRatio: "3/4" }}>
                 <Photo
-                  src="/photos/about-interior.jpg"
-                  alt="118 Greenhouse Row interior"
+                  src="/photos/gallery-back-window.jpg"
+                  alt="Two pendant lamps over a wooden table beside a tall window"
                   width={900}
-                  height={675}
+                  height={1350}
                   sizes="(max-width: 768px) 100vw, 42vw"
                   className="h-full w-full object-cover"
                   style={{ filter: "sepia(20%) contrast(105%) saturate(110%)" }}
@@ -87,7 +87,7 @@ export default function About() {
                   },
                   {
                     label: "The Room",
-                    body: "Fourteen tables. A long counter with six stools. No music after nine in the morning. The room is designed for people who want to sit and think, read, or talk quietly. We have never installed speakers. We do not intend to.",
+                    body: "Fourteen tables. A long counter with six stools. People come here to think, read, or talk quietly. We have never put in speakers. We do not plan to.",
                   },
                 ].map(({ label, body }) => (
                   <div key={label} className="border-t border-espresso pt-8 pb-10 text-center first:border-t-0 md:border-l md:border-t-0 md:px-8 md:text-left first:md:border-l-0 first:md:pl-0 last:md:pr-0">
@@ -110,7 +110,7 @@ export default function About() {
         <div className="border-t border-b border-espresso my-0">
           <div className="mx-auto max-w-6xl px-6 py-16 text-center md:py-28 md:text-left">
             <blockquote className="font-display text-[clamp(1.8rem,5vw,4rem)] font-light leading-[1.1] tracking-[-0.01em] italic mx-auto max-w-4xl md:mx-0">
-              We are not a third wave coffee concept. We are a place.
+              If the door is open, the coffee is on. Sit down.
             </blockquote>
             <p className="mt-6 font-mono text-caption text-espresso/80">
               Margaret Hollis, 1974

@@ -4,7 +4,7 @@ export const cafeName = "Cafe Botanica";
 export const cafeAddress = "118 Greenhouse Row, Old Fourth Ward";
 export const cafeCity = "Atlanta";
 export const cafeRegion = "GA";
-export const cafePostal = "30307";
+export const cafePostal = "30312";
 export const cafeCountry = "US";
 export const cafePhone = "+14045550174";
 export const established = 1974;
@@ -105,8 +105,8 @@ export const menu: MenuCategory[] = [
         isAvailable: true,
       },
       {
-        name: "Olive Oil Cake",
-        description: "Citrus zest, almond flour, a thin sugar crust.",
+        name: "Apple Crumble Pie",
+        description: "Tart apples, oat and brown sugar crumble, by the slice.",
         price: 6,
         isAvailable: true,
       },
@@ -156,29 +156,44 @@ export const menu: MenuCategory[] = [
   },
 ];
 
-export const gatherings: Gathering[] = [
+/** One gathering a month on the third Thursday, in this order, all year round. */
+const evenings: Omit<Gathering, "date">[] = [
+  {
+    title: "Cordial Workshop",
+    time: "18:30",
+    seats: 10,
+    price: 38,
+    detail: "Build a flower cordial at the counter and take a bottle home.",
+  },
   {
     title: "Single-Origin Tasting",
-    date: "2027-02-18",
     time: "18:30",
     seats: 12,
+    price: 24,
     detail: "Four roasts from one Ethiopian farm, poured side by side.",
   },
   {
     title: "Bread & Butter Supper",
-    date: "2027-03-11",
     time: "19:00",
     seats: 16,
+    price: 45,
     detail: "A long table, three loaves, cultured butter, and soup.",
   },
-  {
-    title: "Cordial Workshop",
-    date: "2027-04-15",
-    time: "17:00",
-    seats: 10,
-    detail: "Build a flower cordial at the counter and take a bottle home.",
-  },
 ];
+
+/** The next `count` evenings, counted from the day the site is built. */
+export function nextGatherings(from: Date, count = 3): Gathering[] {
+  const today = from.toISOString().slice(0, 10);
+  const out: Gathering[] = [];
+  for (let n = 0; out.length < count; n++) {
+    const first = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + n, 1));
+    const thirdThursday = 1 + ((4 - first.getUTCDay() + 7) % 7) + 14;
+    first.setUTCDate(thirdThursday);
+    const date = first.toISOString().slice(0, 10);
+    if (date > today) out.push({ ...evenings[first.getUTCMonth() % 3], date });
+  }
+  return out;
+}
 
 export const hours: OperatingHours = {
   schedule: [

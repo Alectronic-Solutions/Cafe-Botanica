@@ -3,7 +3,7 @@ import RevealOnScroll from "./RevealOnScroll";
 const notices = [
   { label: "Bakery", text: "Cardamom buns land at 7:30 am. First come." },
   { label: "Midday", text: "The lentil bowl stays the default plate through the cold months." },
-  { label: "Hours",  text: "Closed the last Sunday of every month for staff." },
+  { label: "Hours",  text: "Closed Sundays. The bakers sleep in." },
 ];
 
 export default function Gazette() {

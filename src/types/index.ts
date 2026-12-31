@@ -30,6 +30,8 @@ export interface Gathering {
   time: string;
   /** Seats held for the evening. */
   seats: number;
+  /** Dollars a seat, food and drink included. */
+  price: number;
   /** One grounded sentence describing the evening. */
   detail: string;
 }

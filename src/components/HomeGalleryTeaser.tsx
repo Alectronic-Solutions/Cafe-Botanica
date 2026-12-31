@@ -5,7 +5,7 @@ import Photo from "./Photo";
 const frames = [
   { src: "/photos/gallery-counter.jpg", alt: "The counter, early morning", width: 900, height: 1348 },
   { src: "/photos/gallery-espresso.jpg", alt: "Espresso, pulled short", width: 900, height: 1184 },
-  { src: "/photos/gallery-herbs.jpg", alt: "Herbs before harvest", width: 900, height: 600 },
+  { src: "/photos/gallery-east-wall.jpg", alt: "East wall, summer light", width: 900, height: 1260 },
 ];
 
 export default function HomeGalleryTeaser() {
@@ -50,7 +50,7 @@ export default function HomeGalleryTeaser() {
         </div>
         <RevealOnScroll direction="fade" delay={200}>
           <p className="pb-8 text-center font-mono text-caption text-espresso/80 md:text-left">
-            Photographs from fifty years on Greenhouse Row.
+            The counter, the bar and the back room at 118 Greenhouse Row.
           </p>
         </RevealOnScroll>
       </div>

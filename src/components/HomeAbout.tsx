@@ -11,10 +11,10 @@ export default function HomeAbout() {
           <RevealOnScroll direction="left" className="md:col-span-5">
             <div className="mx-auto max-w-sm border border-espresso/30 overflow-hidden photo-mount md:max-w-none" style={{ aspectRatio: "4/5", transform: "rotate(-0.4deg)" }}>
               <Photo
-                src="/photos/about-interior.jpg"
-                alt="118 Greenhouse Row interior"
+                src="/photos/gallery-back-window.jpg"
+                alt="Two pendant lamps over a wooden table beside a tall window"
                 width={900}
-                height={675}
+                height={1350}
                 sizes="(max-width: 768px) 100vw, 42vw"
                 className="h-full w-full object-cover transition-transform duration-700"
                 style={{ filter: "sepia(20%) contrast(105%) saturate(110%)" }}
@@ -28,7 +28,7 @@ export default function HomeAbout() {
           {/* Text - slides in from right, delayed */}
           <RevealOnScroll direction="right" delay={120} className="flex flex-col items-center justify-center text-center md:col-span-6 md:col-start-7 md:items-start md:text-left">
             <blockquote className="font-display text-[clamp(1.75rem,4vw,3rem)] font-light leading-[1.08] tracking-[-0.01em] italic text-espresso mb-8">
-              We are not a third wave coffee concept. We are a place.
+              If the door is open, the coffee is on. Sit down.
             </blockquote>
             <p className="font-mono text-body leading-[1.9] text-espresso/85 mb-8 max-w-[380px]">
               Margaret Hollis opened the doors in the autumn of 1974. The space

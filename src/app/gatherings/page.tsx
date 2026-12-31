@@ -73,7 +73,7 @@ export default function GatheringsPage() {
                       "Small groups of 10 to 16 seats",
                       "Doors open fifteen minutes before start",
                       "Duration: two to three hours",
-                      "Drinks and food included in cost",
+                      "Food and drink are in the price",
                       "Wheelchair accessible",
                     ].map((item) => (
                       <li key={item} className="flex gap-3">

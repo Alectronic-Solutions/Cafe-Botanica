@@ -17,8 +17,8 @@ import { startPrinter } from "./printer";
 const PHOTOS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   Morning: { src: "/photos/gallery-espresso.jpg", alt: "Espresso pouring into a small glass at the bar", width: 900, height: 1184 },
   Midday: { src: "/photos/gallery-table.jpg", alt: "A cup of coffee on a dark table", width: 900, height: 600 },
-  Bakery: { src: "/photos/gallery-buns.jpg", alt: "Buns cooling in a pan", width: 900, height: 600 },
-  Botanicals: { src: "/photos/gallery-herbs.jpg", alt: "A basket of herbs and vegetables", width: 900, height: 600 },
+  Bakery: { src: "/photos/gallery-pie.jpg", alt: "Apple crumble pie with one slice gone", width: 900, height: 600 },
+  Botanicals: { src: "/photos/gallery-east-wall.jpg", alt: "Broad green leaves in front of the east wall", width: 900, height: 1260 },
 };
 
 const everything = menu.flatMap((c) => c.items);
