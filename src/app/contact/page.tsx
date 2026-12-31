@@ -92,7 +92,7 @@ export default function ContactPage() {
                 </p>
                 <a
                   href="mailto:hello@cafebotanica.example"
-                  className="font-mono text-body text-espresso/85 hover:text-terracotta-deep transition-colors duration-150"
+                  className="font-mono text-body [overflow-wrap:anywhere] text-espresso/85 hover:text-terracotta-deep transition-colors duration-150"
                 >
                   hello@cafebotanica.example
                 </a>

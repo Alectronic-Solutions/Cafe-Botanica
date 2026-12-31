@@ -27,7 +27,7 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
   const upcoming = gatherings.filter((g) => g.date >= today);
 
   return (
-    <section id="gatherings" className="mx-auto max-w-6xl px-6">
+    <section id="gatherings" className="mx-auto max-w-6xl overflow-x-clip px-6">
       <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-28">
         {/* Gatherings list */}
         <div className={showHours ? "md:col-span-7" : "md:col-span-9"}>

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function GatheringsPage() {
   return (
-    <div>
+    <div className="overflow-x-clip">
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
