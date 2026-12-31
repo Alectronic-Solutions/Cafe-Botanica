@@ -1,8 +1,8 @@
 import RevealOnScroll from "./RevealOnScroll";
 
 const notices = [
-  { label: "Bakery", text: "Cardamom buns land at 07:30. First come." },
-  { label: "Midday", text: "The lentil bowl stays the default plate through November." },
+  { label: "Bakery", text: "Cardamom buns land at 7:30 am. First come." },
+  { label: "Midday", text: "The lentil bowl stays the default plate through the cold months." },
   { label: "Hours",  text: "Closed the last Sunday of every month for staff." },
 ];
 
@@ -17,9 +17,9 @@ export default function Gazette() {
       <div className="mx-auto max-w-6xl px-6">
         {/* Header bar */}
         <RevealOnScroll direction="fade">
-          <div className="label-bar border-b border-linen/20 py-4 font-mono text-caption uppercase tracking-[0.18em]">
-            <h2 className="font-mono text-caption uppercase tracking-[0.18em]">Gazette</h2>
-            <span className="text-linen/70">{monthYear}</span>
+          <div className="label-bar border-b border-linen/20 py-4 font-mono text-caption">
+            <h2 className="font-mono text-caption">Gazette</h2>
+            <span className="text-linen/80">{monthYear}</span>
           </div>
         </RevealOnScroll>
 
@@ -28,7 +28,7 @@ export default function Gazette() {
           {notices.map((n, i) => (
             <RevealOnScroll key={n.label} direction="up" delay={i * 110}>
               <div className="border-t border-linen/25 pt-7 pb-8 text-center md:h-full md:border-l md:border-t-0 md:px-10 md:text-left">
-                <h3 className="block font-mono text-eyebrow uppercase tracking-[0.2em] text-terracotta-light mb-4">
+                <h3 className="block font-mono text-eyebrow text-terracotta-light mb-4">
                   {n.label}
                 </h3>
                 <p className="font-mono text-body leading-[1.75] text-linen/90">

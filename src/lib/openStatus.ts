@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { clock } from "@/lib/clock";
 import { cafeTimeZone, hours } from "@/data/botanica";
 
 export interface OpenStatus {
@@ -32,10 +33,10 @@ export function openStatus(date = new Date()): OpenStatus {
 
   if (today?.open && today.close) {
     if (minutes >= toMinutes(today.open) && minutes < toMinutes(today.close)) {
-      return { open: true, label: `Open now · until ${today.close}` };
+      return { open: true, label: `Open now, until ${clock(today.close)}` };
     }
     if (minutes < toMinutes(today.open)) {
-      return { open: false, label: `Opens today at ${today.open}` };
+      return { open: false, label: `Opens today at ${clock(today.open)}` };
     }
   }
 
@@ -43,7 +44,7 @@ export function openStatus(date = new Date()): OpenStatus {
     const next = week[(todayIdx + i) % week.length];
     if (next.open) {
       const when = i === 1 ? "tomorrow" : next.day;
-      return { open: false, label: `Closed · opens ${when} ${next.open}` };
+      return { open: false, label: `Closed. Opens ${when} at ${clock(next.open)}` };
     }
   }
   return { open: false, label: "Closed" };

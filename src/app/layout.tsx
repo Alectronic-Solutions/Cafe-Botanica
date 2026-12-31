@@ -5,6 +5,7 @@ import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { cafeName, siteOrigin, siteUrl } from "@/data/botanica";
 import DemoNotice from "./DemoNotice";
+import CafeChat from "@/components/chat/CafeChat";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -85,7 +86,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-1000 focus:bg-espresso focus:px-4 focus:py-2 focus:font-mono focus:text-eyebrow focus:uppercase focus:tracking-[0.16em] focus:text-linen"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-1000 focus:bg-espresso focus:px-4 focus:py-2 focus:font-mono focus:text-eyebrow focus:text-linen"
         >
           Skip to content
         </a>
@@ -95,6 +96,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <DemoNotice />
+        <CafeChat />
       </body>
     </html>
   );

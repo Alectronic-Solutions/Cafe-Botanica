@@ -1,3 +1,4 @@
+import { span } from "@/lib/clock";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import RevealOnScroll from "@/components/RevealOnScroll";
@@ -22,7 +23,7 @@ export default function ContactPage() {
     <div>
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption uppercase tracking-[0.18em]">
+        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
           <span>Contact</span>
           <span>Atlanta, GA</span>
         </div>
@@ -46,7 +47,7 @@ export default function ContactPage() {
             <div className="space-y-10 border-t border-espresso pt-12 text-center md:border-t-0 md:pt-0 md:text-left">
               {/* Address */}
               <div>
-                <p className="font-mono text-caption uppercase tracking-[0.14em] text-terracotta mb-3">
+                <p className="font-mono text-caption text-terracotta-deep mb-3">
                   Find us
                 </p>
                 <address className="font-mono text-body leading-[1.9] not-italic text-balance text-espresso/85">
@@ -55,53 +56,45 @@ export default function ContactPage() {
                 </address>
                 <a
                   href={`tel:${cafePhone}`}
-                  className="block mt-2 font-mono text-body text-espresso/85 hover:text-terracotta transition-colors duration-150"
+                  className="block mt-2 font-mono text-body text-espresso/85 hover:text-terracotta-deep transition-colors duration-150"
                 >
                   (404) 555-0174
-                </a>
-                <a
-                  href="https://maps.google.com/?q=118+Greenhouse+Row+Atlanta+GA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block mt-4 font-mono text-caption uppercase tracking-[0.14em] text-espresso/60 hover:text-terracotta transition-colors duration-150"
-                >
-                  Open in Maps
                 </a>
               </div>
 
               {/* Hours */}
               <div>
-                <p className="font-mono text-caption uppercase tracking-[0.14em] text-terracotta mb-3">
+                <p className="font-mono text-caption text-terracotta-deep mb-3">
                   Hours
                 </p>
                 <dl id="hours" className="mx-auto max-w-xs text-left font-mono text-body leading-[1.9] md:mx-0 md:max-w-none">
                   {hours.schedule.map((d) => (
                     <div key={d.day} className="flex justify-between gap-4 border-b border-espresso/15 py-2 last:border-b-0">
-                      <dt className="text-espresso/70">{d.day}</dt>
+                      <dt className="text-espresso/80">{d.day}</dt>
                       <dd className="tabular-nums text-espresso/90">
                         {d.open && d.close
-                          ? `${d.open} – ${d.close}`
-                          : <span className="text-espresso/45">Closed</span>
+                          ? `${span(d.open, d.close)}`
+                          : <span className="text-espresso/80">Closed</span>
                         }
                       </dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 font-mono text-caption text-espresso/60 leading-snug">
+                <p className="mt-3 font-mono text-caption text-espresso/80 leading-snug">
                   {hours.note}
                 </p>
               </div>
 
               {/* Email */}
               <div>
-                <p className="font-mono text-caption uppercase tracking-[0.14em] text-terracotta mb-3">
+                <p className="font-mono text-caption text-terracotta-deep mb-3">
                   Email
                 </p>
                 <a
-                  href="mailto:hello@cafebotanica.com"
-                  className="font-mono text-body text-espresso/85 hover:text-terracotta transition-colors duration-150"
+                  href="mailto:hello@cafebotanica.example"
+                  className="font-mono text-body text-espresso/85 hover:text-terracotta-deep transition-colors duration-150"
                 >
-                  hello@cafebotanica.com
+                  hello@cafebotanica.example
                 </a>
               </div>
             </div>

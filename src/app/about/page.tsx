@@ -14,7 +14,7 @@ export default function About() {
     <div>
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption uppercase tracking-[0.18em]">
+        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
           <span>The Story</span>
           <span>Est. 1974</span>
         </div>
@@ -54,7 +54,7 @@ export default function About() {
               <div className="mx-auto max-w-sm overflow-hidden border border-espresso md:max-w-none" style={{ aspectRatio: "3/4" }}>
                 <Photo
                   src="/photos/about-interior.jpg"
-                  alt="118 Greenhouse Row interior, 1974"
+                  alt="118 Greenhouse Row interior"
                   width={900}
                   height={675}
                   sizes="(max-width: 768px) 100vw, 42vw"
@@ -62,8 +62,8 @@ export default function About() {
                   style={{ filter: "sepia(20%) contrast(105%) saturate(110%)" }}
                 />
               </div>
-              <p className="mt-3 text-center font-mono text-eyebrow uppercase tracking-[0.16em] text-espresso/60 md:text-left">
-                118 Greenhouse Row · 1974
+              <p className="mt-3 text-center font-mono text-eyebrow text-espresso/80 md:text-left">
+                118 Greenhouse Row
               </p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function About() {
                   },
                 ].map(({ label, body }) => (
                   <div key={label} className="border-t border-espresso pt-8 pb-10 text-center first:border-t-0 md:border-l md:border-t-0 md:px-8 md:text-left first:md:border-l-0 first:md:pl-0 last:md:pr-0">
-                    <h2 className="font-mono text-caption uppercase tracking-[0.14em] text-terracotta mb-4">
+                    <h2 className="font-mono text-caption text-terracotta-deep mb-4">
                       {label}
                     </h2>
                     <p className="mx-auto max-w-[480px] font-mono text-body leading-[1.85] text-espresso/85">
@@ -112,7 +112,7 @@ export default function About() {
             <blockquote className="font-display text-[clamp(1.8rem,5vw,4rem)] font-light leading-[1.1] tracking-[-0.01em] italic mx-auto max-w-4xl md:mx-0">
               We are not a third wave coffee concept. We are a place.
             </blockquote>
-            <p className="mt-6 font-mono text-caption uppercase tracking-[0.18em] text-espresso/60">
+            <p className="mt-6 font-mono text-caption text-espresso/80">
               Margaret Hollis, 1974
             </p>
           </div>

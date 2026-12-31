@@ -32,11 +32,11 @@ export default function FilmGallery({ frames, heading }: FilmGalleryProps) {
   return (
     <section className="border-b border-espresso">
       <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption uppercase tracking-[0.18em]">
-          <h2 className="font-mono text-caption uppercase tracking-[0.18em]">
+        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
+          <h2 className="font-mono text-caption">
             {heading ?? "Contact Sheet"}
           </h2>
-          <span className="text-espresso/60">
+          <span className="text-espresso/80">
             {String(frames.length).padStart(2, "0")} frames
           </span>
         </div>
@@ -60,14 +60,14 @@ export default function FilmGallery({ frames, heading }: FilmGalleryProps) {
                   style={{ filter: "sepia(10%) contrast(110%) saturate(120%)" }}
                 />
 
-                <span aria-hidden className="absolute left-0 top-0 bg-espresso px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-linen tabular-nums">
+                <span aria-hidden className="absolute left-0 top-0 bg-espresso px-2 py-1 font-mono text-[11px] text-linen tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
                 {frame.caption && (
-                  <figcaption className="absolute bottom-0 left-0 right-0 flex items-baseline justify-center gap-3 border-t border-linen/20 bg-espresso/85 px-3 py-2 font-mono text-eyebrow uppercase tracking-[0.14em] text-linen md:justify-between">
+                  <figcaption className="absolute bottom-0 left-0 right-0 flex items-baseline justify-center gap-3 border-t border-linen/20 bg-espresso/85 px-3 py-2 font-mono text-eyebrow text-linen md:justify-between">
                     <span className="truncate">{frame.caption}</span>
-                    <span className="hidden shrink-0 text-linen/60 lg:inline">Cafe Botanica</span>
+                    <span className="hidden shrink-0 text-linen/80 lg:inline">Cafe Botanica</span>
                   </figcaption>
                 )}
               </figure>

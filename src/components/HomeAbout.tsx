@@ -4,7 +4,7 @@ import Photo from "./Photo";
 
 export default function HomeAbout() {
   return (
-    <section className="border-t border-espresso/20">
+    <section className="overflow-x-clip border-t border-espresso/20">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-1 gap-y-10 py-16 md:grid-cols-12 md:gap-x-12 md:py-24">
           {/* Photo - slides in from left */}
@@ -20,8 +20,8 @@ export default function HomeAbout() {
                 style={{ filter: "sepia(20%) contrast(105%) saturate(110%)" }}
               />
             </div>
-            <p className="font-mono text-eyebrow uppercase tracking-[0.16em] text-espresso/60 mt-3 text-center md:text-left">
-              118 Greenhouse Row · Est. 1974
+            <p className="font-mono text-eyebrow text-espresso/80 mt-3 text-center md:text-left">
+              118 Greenhouse Row
             </p>
           </RevealOnScroll>
 
@@ -37,7 +37,7 @@ export default function HomeAbout() {
             </p>
             <Link
               href="/about"
-              className="border-b border-espresso pb-1 font-mono text-caption uppercase tracking-[0.18em] text-espresso transition-colors duration-150 hover:border-terracotta hover:text-terracotta"
+              className="border-b border-espresso pb-1 font-mono text-caption text-espresso transition-colors duration-150 hover:border-terracotta hover:text-terracotta-deep"
             >
               Read the story
             </Link>

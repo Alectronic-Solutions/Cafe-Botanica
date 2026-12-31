@@ -1,5 +1,5 @@
 import Hero from "@/components/Hero";
-import HomeMenuPreview from "@/components/HomeMenuPreview";
+import Ticket from "@/components/Ticket";
 import Gatherings from "@/components/Gatherings";
 import HomeAbout from "@/components/HomeAbout";
 import HomeGalleryTeaser from "@/components/HomeGalleryTeaser";
@@ -10,11 +10,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <RevealOnScroll direction="up">
-        <HomeMenuPreview />
-      </RevealOnScroll>
+      <Ticket />
       <RevealOnScroll direction="up" threshold={0.08}>
-        <Gatherings />
+        <Gatherings showHours={false} />
       </RevealOnScroll>
       <RevealOnScroll direction="fade">
         <HomeAbout />

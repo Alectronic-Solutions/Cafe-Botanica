@@ -10,14 +10,14 @@ const frames = [
 
 export default function HomeGalleryTeaser() {
   return (
-    <section className="border-t border-espresso/20">
+    <section className="overflow-x-clip border-t border-espresso/20">
       <div className="mx-auto max-w-6xl px-6">
         <RevealOnScroll direction="fade">
-          <div className="label-bar border-b border-espresso py-4 font-mono text-eyebrow uppercase tracking-[0.18em]">
-            <h2 className="font-mono text-eyebrow uppercase tracking-[0.18em]">Gallery</h2>
+          <div className="label-bar border-b border-espresso py-4 font-mono text-eyebrow">
+            <h2 className="font-mono text-eyebrow">Gallery</h2>
             <Link
               href="/gallery"
-              className="text-terracotta hover:underline underline-offset-4"
+              className="text-terracotta-deep hover:underline underline-offset-4"
             >
               All photographs
             </Link>
@@ -49,7 +49,7 @@ export default function HomeGalleryTeaser() {
           ))}
         </div>
         <RevealOnScroll direction="fade" delay={200}>
-          <p className="pb-8 text-center font-mono text-caption text-espresso/60 md:text-left">
+          <p className="pb-8 text-center font-mono text-caption text-espresso/80 md:text-left">
             Photographs from fifty years on Greenhouse Row.
           </p>
         </RevealOnScroll>

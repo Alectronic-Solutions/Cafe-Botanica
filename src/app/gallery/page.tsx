@@ -29,7 +29,7 @@ export default function GalleryPage() {
     <div>
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption uppercase tracking-[0.18em]">
+        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
           <span>Gallery</span>
           <span>118 Greenhouse Row</span>
         </div>

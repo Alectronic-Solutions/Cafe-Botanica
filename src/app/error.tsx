@@ -10,7 +10,7 @@ export default function ErrorPage({
 }) {
   return (
     <div className="mx-auto max-w-6xl px-6 py-14 md:py-32">
-      <div className="label-bar border-b border-espresso py-4 font-mono text-caption uppercase tracking-[0.18em]">
+      <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
         <span>Error</span>
         <span>Something went wrong</span>
       </div>
@@ -29,13 +29,13 @@ export default function ErrorPage({
       <div className="border-t border-espresso/20 pt-6 flex justify-center gap-8 md:justify-start">
         <button
           onClick={reset}
-          className="nav-link font-mono text-caption uppercase tracking-[0.16em] text-espresso"
+          className="nav-link font-mono text-caption text-espresso"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="nav-link font-mono text-caption uppercase tracking-[0.16em] text-espresso"
+          className="nav-link font-mono text-caption text-espresso"
         >
           Back to the counter
         </Link>

@@ -13,7 +13,7 @@ export default function NavLinks() {
         <li key={href}>
           <Link
             href={href}
-            className="nav-link font-mono text-eyebrow uppercase tracking-[0.16em] text-espresso"
+            className="nav-link font-mono text-eyebrow text-espresso"
             aria-current={pathname === href ? 'page' : undefined}
           >
             {label}

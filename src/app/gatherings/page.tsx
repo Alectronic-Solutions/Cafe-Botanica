@@ -14,7 +14,7 @@ export default function GatheringsPage() {
     <div>
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption uppercase tracking-[0.18em]">
+        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
           <span>Gatherings</span>
           <span>By reservation only</span>
         </div>
@@ -38,7 +38,7 @@ export default function GatheringsPage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
               <div className="text-center md:col-span-7 md:text-left">
-                <h2 className="font-mono text-caption uppercase tracking-[0.14em] text-terracotta mb-5">
+                <h2 className="font-mono text-caption text-terracotta-deep mb-5">
                   How to reserve
                 </h2>
                 <div className="mx-auto max-w-[480px] space-y-4 font-mono text-body leading-[1.85] text-espresso/85 md:mx-0">
@@ -55,8 +55,8 @@ export default function GatheringsPage() {
                 </div>
                 <div className="mt-10">
                   <a
-                    href="mailto:hello@cafebotanica.com"
-                    className="inline-block border border-espresso px-6 py-4 font-mono text-body-sm uppercase tracking-[0.18em] transition-colors duration-200 hover:bg-espresso hover:text-linen"
+                    href="mailto:hello@cafebotanica.example"
+                    className="inline-block border border-espresso px-6 py-4 font-mono text-body-sm transition-colors duration-200 hover:bg-espresso hover:text-linen"
                   >
                     Write to reserve a seat
                   </a>
@@ -65,7 +65,7 @@ export default function GatheringsPage() {
 
               <div className="md:col-span-5 md:col-start-9">
                 <div className="mx-auto max-w-sm border border-espresso p-6 md:max-w-none">
-                  <h2 className="font-mono text-caption uppercase tracking-[0.14em] text-terracotta mb-4">
+                  <h2 className="font-mono text-caption text-terracotta-deep mb-4">
                     What to expect
                   </h2>
                   <ul className="font-mono text-body leading-[1.9] text-espresso/85 space-y-2">
@@ -77,7 +77,7 @@ export default function GatheringsPage() {
                       "Wheelchair accessible",
                     ].map((item) => (
                       <li key={item} className="flex gap-3">
-                        <span className="text-terracotta shrink-0" aria-hidden>·</span>
+                        <span className="text-terracotta-deep shrink-0" aria-hidden>·</span>
                         {item}
                       </li>
                     ))}

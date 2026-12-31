@@ -18,7 +18,7 @@ export default function MenuPage() {
             <br />
             <span className="italic">steeped.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-sm font-mono text-body-sm leading-[1.8] text-espresso/75 md:mx-0">
+          <p className="mx-auto mt-6 max-w-sm font-mono text-body-sm leading-[1.8] text-espresso/80 md:mx-0">
             Four sections, from the first shot of the morning to the last
             cordial of the afternoon.
           </p>

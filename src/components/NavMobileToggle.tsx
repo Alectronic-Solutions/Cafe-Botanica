@@ -86,18 +86,13 @@ export default function NavMobileToggle() {
                     aria-current={current ? 'page' : undefined}
                     className="flex items-baseline justify-center gap-4 py-3.5 text-espresso"
                   >
-                    <span className="w-6 text-right font-mono text-eyebrow tabular-nums text-espresso/50">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
                     <span
                       className={`font-display text-[clamp(2rem,9vw,2.75rem)] leading-none tracking-[-0.015em] ${
-                        current ? 'italic text-terracotta' : 'font-light'
+                        current ? 'italic text-terracotta-deep' : 'font-light'
                       }`}
                     >
                       {label}
                     </span>
-                    {/* Mirror of the index so the word sits on the true centre line. */}
-                    <span aria-hidden className="w-6" />
                   </Link>
                 </li>
               )
@@ -105,7 +100,7 @@ export default function NavMobileToggle() {
           </ul>
 
           <div
-            className="menu-sheet-item border-t border-espresso px-6 py-5 text-center font-mono text-eyebrow uppercase tracking-[0.16em] text-espresso/75"
+            className="menu-sheet-item border-t border-espresso px-6 py-5 text-center font-mono text-eyebrow text-espresso/80"
             style={{ animationDelay: '360ms' }}
           >
             <p className="text-balance">{cafeAddress}</p>
@@ -113,7 +108,7 @@ export default function NavMobileToggle() {
               <a href={`tel:${cafePhone}`} className="underline-offset-4 hover:underline">
                 (404) 555-0174
               </a>
-              {status && <span> · {status.label}</span>}
+              {status && <span>. {status.label}</span>}
             </p>
           </div>
         </div>

@@ -14,7 +14,7 @@ export const established = 1974;
 // origin and the basePath are kept separate: `siteOrigin` for metadataBase,
 // `siteUrl` (origin + basePath) for anything that must be a full public URL.
 export const siteOrigin = "https://alectronic-solutions.github.io";
-export const sitePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/Cafe-Botanica";
+export const sitePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const siteUrl = `${siteOrigin}${sitePath}`;
 // Back-compat alias - the canonical public address of the cafe's site.
 export const cafeUrl = siteUrl;
@@ -159,21 +159,21 @@ export const menu: MenuCategory[] = [
 export const gatherings: Gathering[] = [
   {
     title: "Single-Origin Tasting",
-    date: "2026-10-15",
+    date: "2027-02-18",
     time: "18:30",
     seats: 12,
     detail: "Four roasts from one Ethiopian farm, poured side by side.",
   },
   {
     title: "Bread & Butter Supper",
-    date: "2026-10-29",
+    date: "2027-03-11",
     time: "19:00",
     seats: 16,
     detail: "A long table, three loaves, cultured butter, and soup.",
   },
   {
     title: "Cordial Workshop",
-    date: "2026-11-12",
+    date: "2027-04-15",
     time: "17:00",
     seats: 10,
     detail: "Build a flower cordial at the counter and take a bottle home.",
