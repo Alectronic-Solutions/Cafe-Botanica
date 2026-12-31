@@ -260,8 +260,9 @@ body:has(.till) {
   /* The paper darkens as it turns away. printer.ts sets --dark. The shadow is
      not decoration: it is 5px more paper, so no gap shows between strips. */
   --sheet: color-mix(in srgb, var(--color-espresso) calc(var(--dark, 0) * 100%), var(--color-linen));
-  background: var(--sheet);
-  box-shadow: 0 -5px 0 var(--sheet), 0 5px 0 var(--sheet);
+  background: var(--sheet) url("./till/paper.webp") 0 0 / 256px;
+  --edge: color-mix(in srgb, #3c3c3c 2.3%, var(--sheet));
+  box-shadow: 0 -5px 0 var(--edge), 0 5px 0 var(--edge);
   backface-visibility: hidden;
 }
 .till-head {
@@ -274,6 +275,15 @@ body:has(.till) {
   font-size: 1.75rem;
   line-height: 1;
   letter-spacing: -0.01em;
+}
+/* Food drawn in dots, the only way a till printer can draw. */
+.till-drawing > .till-row,
+.till-drawing + ul > .till-row:first-child {
+  box-shadow: 0 5px 0 var(--edge);
+}
+.till-ink {
+  aspect-ratio: 392 / 42;
+  background-size: 100% 400%;
 }
 .till-item {
   display: block;
@@ -342,15 +352,9 @@ body:has(.till) {
   font-family: var(--font-mono);
 }
 .till-lip {
-  height: 22px;
-  background: #4a4644;
-  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
-}
-.till-lip::before {
-  content: "";
-  display: block;
-  height: 5px;
-  background: #0f0e0e;
+  aspect-ratio: 528 / 36;
+  margin-bottom: -1px;
+  background: #4a4037 url("./till/lip.webp") center / 100% 100%;
 }
 .till-front {
   display: flex;
@@ -359,8 +363,7 @@ body:has(.till) {
   gap: 1rem;
   padding: 0.7rem 1.1rem;
   padding-bottom: max(0.7rem, env(safe-area-inset-bottom));
-  background: #38342f;
-  border-top: 1px solid rgb(247 244 238 / 0.35);
+  background: #2a221d url("./till/front.webp") center / 100% 100%;
 }
 .till-total {
   display: flex;
@@ -404,6 +407,17 @@ body:has(.till) {
     padding: 0;
     white-space: normal;
   }
+  /* The counter wall stays put behind the paper. */
+  .till-back {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    margin-bottom: -100vh;
+    background: linear-gradient(rgb(44 42 41 / 0.5), rgb(44 42 41 / 0.5)), url("./till/wall.webp") center bottom / cover;
+  }
+  .till-columns {
+    position: relative;
+  }
   .till-photo {
     width: min(100%, 21rem);
     aspect-ratio: 3 / 2;
@@ -418,6 +432,9 @@ body:has(.till) {
     width: min(100%, 21rem);
   }
   /* 3rem wider than the paper on each side, and centred on it. */
+  .till-front {
+    padding-inline: 1.6rem;
+  }
   .till-printer {
     width: 33rem;
     margin-left: max(-1.5rem, calc((100% - 72rem) / 2 - 1.5rem));

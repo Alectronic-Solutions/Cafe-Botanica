@@ -21,6 +21,11 @@ const PHOTOS: Record<string, { src: string; alt: string; width: number; height: 
   Botanicals: { src: "/photos/gallery-east-wall.jpg", alt: "Broad green leaves in front of the east wall", width: 900, height: 1260 },
 };
 
+/* The drawing under each heading, cut into strips so that it bends with the paper. */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const DRAWINGS: Record<string, string> = { Morning: "cup", Midday: "tartine", Bakery: "loaf", Botanicals: "sprig" };
+const STRIPS = [0, 1, 2, 3];
+
 const everything = menu.flatMap((c) => c.items);
 const oneOfEach = everything.reduce((sum, i) => sum + i.price, 0);
 
@@ -68,6 +73,16 @@ export default function Ticket() {
               </div>
               <div className="till-paper">
                 <h3 className="till-row till-cat" data-paper>{cat.name}</h3>
+                <div className="till-drawing" aria-hidden>
+                  {STRIPS.map((n) => (
+                    <div key={n} className="till-row" data-paper>
+                      <div
+                        className="till-ink"
+                        style={{ backgroundImage: `url(${basePath}/till/${DRAWINGS[cat.name]}.png)`, backgroundPositionY: `${(n * 100) / 3}%` }}
+                      />
+                    </div>
+                  ))}
+                </div>
                 <ul>
                   {cat.items.map((item) => {
                     const on = picked.includes(item.name);
