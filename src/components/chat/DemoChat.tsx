@@ -119,7 +119,7 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
         if (part.startsWith('(')) return <a key={i} href={`tel:+1${part.replace(/\D/g, '')}`}>{part}</a>;
         if (part.includes('alectronicsolutions')) return <a key={i} href="https://alectronicsolutions.com">alectronicsolutions.com</a>;
         const path = part.replace(/\/$/, '');
-        return pages[path] ? <a key={i} href={`${base}${path}/`}>{pages[path]}</a> : part;
+        return pages[path] ? <a key={i} href={`${base}${path}`}>{pages[path]}</a> : part;
       });
   }
 
