@@ -53,7 +53,7 @@ html[data-sample-bar='closed'] { --sample-bar: 0px; }
 .sample-bar .sb-short { display: none; }
 html[data-sample-bar='closed'] .sample-bar { display: none; }
 html:not([data-sample-bar]) .sample-bar button { display: none; }
-@media (max-width: 719px) {
+@media (max-width: 1023px) {
   .sample-bar .sb-long { display: none; }
   .sample-bar .sb-short { display: inline; }
 }

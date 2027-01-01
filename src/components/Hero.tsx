@@ -104,16 +104,16 @@ export default function Hero() {
               An espresso bar and bakery on Greenhouse Row. We pull short shots,
               bake overnight, and steep what grows in the back.
             </p>
-            <div className="hero-actions mt-3 grid grid-cols-2 gap-px border border-espresso bg-espresso font-mono text-eyebrow">
+            <div className="hero-actions mt-3 grid grid-cols-[1.4fr_1fr] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr] lg:grid-cols-2 gap-px border border-espresso bg-espresso font-mono text-eyebrow">
               <Link
                 href="/menu"
-                className="bg-espresso px-3 py-3.5 text-center text-linen transition-colors duration-150 hover:bg-terracotta"
+                className="bg-espresso whitespace-nowrap px-2 py-3.5 text-center text-linen transition-colors duration-150 hover:bg-terracotta"
               >
                 Read the menu
               </Link>
               <Link
                 href="/contact"
-                className="bg-linen/90 px-3 py-3.5 text-center text-espresso transition-colors duration-150 hover:bg-linen"
+                className="bg-linen/90 whitespace-nowrap px-2 py-3.5 text-center text-espresso transition-colors duration-150 hover:bg-linen"
               >
                 Find us
               </Link>

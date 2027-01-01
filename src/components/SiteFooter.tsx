@@ -46,14 +46,14 @@ export default function SiteFooter() {
             </a>
             <a
               href="mailto:hello@cafebotanica.example"
-              className="mt-1 block font-mono text-body text-linen/80 hover:text-terracotta-light transition-colors duration-150"
+              className="mt-1 block font-mono text-body md:max-lg:text-[0.8125rem] text-linen/80 hover:text-terracotta-light transition-colors duration-150"
             >
               hello@cafebotanica.example
             </a>
           </div>
 
           {/* Hours - 4 cols */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-4 md:pl-6 lg:pl-0">
             <p className="mb-5 font-mono text-eyebrow text-terracotta-light">
               Hours
             </p>
@@ -98,7 +98,7 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom bar - legal */}
-        <div className="flex flex-col items-center gap-4 border-t border-linen/10 py-6 md:flex-row md:justify-between">
+        <div className="flex flex-col items-center gap-4 border-t border-linen/10 py-6 md:items-start lg:flex-row lg:items-center lg:pr-44 2xl:pr-0 lg:justify-between">
           {/* Phones: copyright, then legal links, then back to top - stacked and centred */}
           <div className="contents">
             <span className="font-mono text-eyebrow text-linen/80">
@@ -106,7 +106,7 @@ export default function SiteFooter() {
             </span>
             <a
               href="#main-content"
-              className="order-last font-mono text-eyebrow text-linen/80 hover:text-linen transition-colors duration-150 md:border-l md:border-linen/20 md:pl-6"
+              className="order-last py-1 font-mono text-eyebrow text-linen/80 hover:text-linen transition-colors duration-150 lg:border-l lg:border-linen/20 lg:pl-6"
             >
               Back to top
             </a>
@@ -121,7 +121,7 @@ export default function SiteFooter() {
               <Link
                 key={href}
                 href={href}
-                className="font-mono text-eyebrow text-linen/80 hover:text-linen/80 transition-colors duration-150"
+                className="py-1 font-mono text-eyebrow text-linen/80 hover:text-linen transition-colors duration-150"
               >
                 {label}
               </Link>

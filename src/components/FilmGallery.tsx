@@ -60,7 +60,7 @@ export default function FilmGallery({ frames, heading }: FilmGalleryProps) {
                   style={{ filter: "sepia(10%) contrast(110%) saturate(120%)" }}
                 />
 
-                <span aria-hidden className="absolute left-0 top-0 bg-espresso px-2 py-1 font-mono text-[11px] text-linen tabular-nums">
+                <span aria-hidden className="absolute left-0 top-0 bg-espresso px-2 py-1 font-mono text-[12px] text-linen tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
