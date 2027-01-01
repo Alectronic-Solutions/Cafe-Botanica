@@ -413,7 +413,11 @@ body:has(.till) {
     padding: 0;
     white-space: normal;
   }
-  /* The counter wall stays put behind the paper. */
+  /* The counter wall stays put behind the paper. Clipping the section stops the wall from sliding on
+     over the sections below it. */
+  .till {
+    overflow: clip;
+  }
   .till-back {
     position: sticky;
     top: 0;
