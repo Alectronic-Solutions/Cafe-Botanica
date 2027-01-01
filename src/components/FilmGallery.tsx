@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Photo from "./Photo";
 
 export interface FilmFrame {
@@ -28,9 +31,17 @@ const SPAN_CLASS: Record<number, string> = {
 const PRINT = "drift aspect-(--ar) max-h-[75svh] w-full md:aspect-auto md:h-104 md:max-h-none";
 
 export default function FilmGallery({ frames, heading }: FilmGalleryProps) {
+  const [negative, setNegative] = useState(false);
+
   return (
     <section aria-label={heading ?? "Photographs"} className="mx-auto max-w-6xl px-6">
-      <div className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-12 md:gap-y-12">
+      <p className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-body-sm">
+        <button type="button" className="still-button hover:bg-espresso hover:text-linen" onClick={() => setNegative(!negative)}>
+          {negative ? "Develop the prints" : "Show the negatives"}
+        </button>
+        <span className="text-espresso/85">{negative ? "Point at one, or tap it, to develop it." : "Shot on film, more or less."}</span>
+      </p>
+      <div data-negative={negative || undefined} className="contact-sheet grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-12 md:gap-y-12">
         {frames.map(({ src, alt, caption, span = 4, width = 900, height = 600 }) => (
           <figure key={src} className={SPAN_CLASS[span]}>
             <div className={PRINT} style={{ "--ar": `${width} / ${height}` } as React.CSSProperties}>

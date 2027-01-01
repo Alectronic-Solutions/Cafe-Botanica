@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Leaves from "@/components/Leaves";
 import Gatherings from "@/components/Gatherings";
+import WidePhoto from "@/components/WidePhoto";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/gatherings` },
@@ -33,13 +34,23 @@ export default function GatheringsPage() {
 
       <Gatherings heading="On the calendar" />
 
+      <WidePhoto
+        src="/photos/long-table.jpg"
+        alt="A long wooden table laid for supper, with candles burning down the middle"
+        width={2000}
+        height={1333}
+        caption="The long table, set for supper"
+        hasSmall
+        tall
+      />
+
       {/* How to reserve */}
       <div>
-        <div className="border-t border-espresso">
+        <div>
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
               <div className="text-center md:col-span-7 md:text-left">
-                <h2 className="font-mono text-caption text-terracotta-deep mb-5">
+                <h2 className="mb-6 font-display text-h2 font-light leading-[0.98] tracking-[-0.02em]">
                   How to reserve
                 </h2>
                 <div className="mx-auto max-w-[480px] space-y-4 font-mono text-body leading-[1.85] text-espresso/85 md:mx-0">
@@ -66,7 +77,7 @@ export default function GatheringsPage() {
 
               <div className="md:col-span-5 md:col-start-9">
                 <div className="mx-auto max-w-sm border border-espresso p-6 md:max-w-none">
-                  <h2 className="font-mono text-caption text-terracotta-deep mb-4">
+                  <h2 className="mb-4 font-display text-h3 font-light leading-none">
                     What to expect
                   </h2>
                   <ul className="font-mono text-body leading-[1.9] text-espresso/85 space-y-2">

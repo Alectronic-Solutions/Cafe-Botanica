@@ -14,6 +14,8 @@ interface PhotoProps {
   fetchPriority?: "high" | "low" | "auto";
   decoding?: "async" | "auto" | "sync";
   style?: CSSProperties;
+  /** There is a 900px copy beside the full one, named x-900.jpg, for phones. */
+  hasSmall?: boolean;
 }
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -39,15 +41,19 @@ export default function Photo({
   fetchPriority,
   decoding = "async",
   style,
+  hasSmall = false,
 }: PhotoProps) {
   const jpg = `${basePath}${src}`;
   const webp = `${basePath}${src.replace(/\.jpe?g$/i, ".webp")}`;
   const avif = `${basePath}${src.replace(/\.jpe?g$/i, ".avif")}`;
 
+  const set = (full: string) =>
+    hasSmall ? `${full.replace(/(\.\w+)$/, "-900$1")} 900w, ${full} ${width}w` : full;
+
   return (
     <picture className="contents">
-      <source type="image/avif" srcSet={avif} sizes={sizes} />
-      <source type="image/webp" srcSet={webp} sizes={sizes} />
+      <source type="image/avif" srcSet={set(avif)} sizes={sizes} />
+      <source type="image/webp" srcSet={set(webp)} sizes={sizes} />
       <img
         src={jpg}
         alt={alt}

@@ -1,6 +1,7 @@
 import { span } from "@/lib/clock";
 import type { Metadata } from "next";
 import Leaves from "@/components/Leaves";
+import WidePhoto from "@/components/WidePhoto";
 import ContactForm from "@/components/ContactForm";
 import {
   cafeAddress,
@@ -103,9 +104,20 @@ export default function ContactPage() {
           </div>
 
         </div>
+      </div>
 
+      <WidePhoto
+        src="/photos/front-door.jpg"
+        alt="A wooden door between tall dark windows, two steps up, with big potted leaves on either side"
+        width={2000}
+        height={1333}
+        caption="Look for the wooden door"
+        hasSmall
+      />
+
+      <div className="mx-auto max-w-6xl px-6">
         {/* Before you come: the questions the phone gets */}
-        <section aria-labelledby="visit-heading" className="grid grid-cols-1 gap-y-8 border-t border-espresso py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
+        <section aria-labelledby="visit-heading" className="grid grid-cols-1 gap-y-8 py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
           <h2 id="visit-heading" className="text-center font-display text-h2 font-light leading-[0.98] tracking-[-0.02em] md:col-span-4 md:text-left">
             Before you come.
           </h2>

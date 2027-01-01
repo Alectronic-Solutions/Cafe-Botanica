@@ -26,9 +26,9 @@ function DotLeader() {
 
 function Row({ name, description, contains, price, tag, isAvailable }: MenuCategory["items"][number]) {
   return (
-    <li className={`menu-row py-4 border-b border-[rgba(44,42,41,0.12)] last:border-b-0 ${isAvailable ? "" : "opacity-40"}`}>
+    <li className={`menu-row py-5 border-b border-[rgba(44,42,41,0.12)] last:border-b-0 ${isAvailable ? "" : "opacity-40"}`}>
       <div className="flex items-baseline">
-        <span className="min-w-0 font-display font-bold text-[20px] leading-tight tracking-[-0.01em]">{name}</span>
+        <span className="min-w-0 font-display font-bold text-[22px] leading-tight tracking-[-0.01em]">{name}</span>
         {tag && (
           <span className="ml-3 hidden font-mono text-eyebrow text-terracotta-deep shrink-0 sm:inline">
             {tag}
@@ -49,7 +49,7 @@ function Row({ name, description, contains, price, tag, isAvailable }: MenuCateg
           {!isAvailable && <span className="text-espresso/80">86&apos;d</span>}
         </p>
       )}
-      <p className="mt-2 font-mono text-body-sm tracking-tight leading-relaxed text-espresso/80 max-w-full">
+      <p className="mt-2 font-mono text-body tracking-tight leading-relaxed text-espresso/80 max-w-full">
         {description}
         {contains && <span className="block text-espresso/80">Contains {contains}.</span>}
       </p>
@@ -77,7 +77,7 @@ function Category({ name, note, items }: MenuCategory) {
                 alt={photo.alt}
                 width={photo.width}
                 height={photo.height}
-                sizes="(max-width: 768px) 100vw, 340px"
+                sizes="(max-width: 768px) 100vw, 380px"
               />
             </div>
             <figcaption className="mt-2 font-mono text-eyebrow text-espresso/80">{photo.caption}</figcaption>
@@ -96,7 +96,7 @@ function Category({ name, note, items }: MenuCategory) {
 export default function MenuLedger() {
   return (
     <section id="menu" className="py-2">
-      <div className="mx-auto max-w-5xl px-6 md:px-10">
+      <div className="mx-auto max-w-6xl px-6">
         {/* Ledger header */}
         <div>
           <div className="label-bar border-b border-[rgba(44,42,41,0.18)] pb-4 pt-6 md:pt-14 font-mono text-caption text-espresso/80">

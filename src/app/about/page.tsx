@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Leaves from "@/components/Leaves";
+import Inked from "@/components/Inked";
 import Photo from "@/components/Photo";
+import WidePhoto from "@/components/WidePhoto";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/about` },
@@ -85,20 +87,14 @@ export default function About() {
       </div>
 
       {/* The lean-to at the back, then the rest of the story */}
-      <figure>
-        <div className="drift h-[46svh] border-x-0 lg:h-[78svh]">
-          <Photo
-            src="/photos/greenhouse.jpg"
-            alt="A lean-to greenhouse against a brick wall, full of clay pots, with an arch open to the garden"
-            width={1800}
-            height={1192}
-            sizes="100vw"
-          />
-        </div>
-        <figcaption className="mx-auto max-w-6xl px-6 pt-3 font-mono text-eyebrow text-espresso/80">
-          The greenhouse, June
-        </figcaption>
-      </figure>
+      <WidePhoto
+        src="/photos/greenhouse.jpg"
+        alt="A lean-to greenhouse against a brick wall, full of clay pots, with an arch open to the garden"
+        width={1800}
+        height={1192}
+        caption="The greenhouse, June"
+        tall
+      />
 
       <dl className="mx-auto max-w-6xl px-6 py-14 md:py-24">
         {STORY.map(({ label, body }) => (
@@ -112,7 +108,7 @@ export default function About() {
       <div className="bg-espresso text-linen">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-36">
           <blockquote className="max-w-4xl font-display text-[clamp(2.4rem,7vw,6rem)] font-light leading-[0.98] tracking-[-0.02em]">
-            If the door is open, the coffee is on. Sit down.
+            <Inked text="If the door is open, the coffee is on. Sit down." />
           </blockquote>
           <p className="mt-8 font-mono text-body-sm text-linen/80">Margaret Hollis, 1974</p>
         </div>

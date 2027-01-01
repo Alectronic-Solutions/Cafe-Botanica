@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Inked from "./Inked";
 import Leaves from "./Leaves";
 import Photo from "./Photo";
 
@@ -18,7 +19,7 @@ export default function HomeAbout() {
         </div>
         <div className="flex flex-col items-start justify-end md:col-span-7">
           <blockquote className="font-display text-[clamp(2.4rem,6vw,5rem)] font-light leading-[0.98] tracking-[-0.02em]">
-            If the door is open, the coffee is on. Sit down.
+            <Inked text="If the door is open, the coffee is on. Sit down." />
           </blockquote>
           <p className="mt-8 max-w-[44ch] font-mono text-body leading-[1.9] text-espresso/90">
             Margaret Hollis opened the doors in the autumn of 1974. The space has changed hands twice since then, each

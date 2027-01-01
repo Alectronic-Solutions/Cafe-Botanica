@@ -444,6 +444,81 @@ html {
   to { transform: translateY(14%); }
 }
 
+/* ─── Coming into view: prints develop, type inks in ─────────────────────
+   Photographs come up the way a print does in the tray, pale and brown and soft, then true.
+   Nothing uses opacity, so words are never missing, only soft. All of it follows the scroll. */
+
+.contact-sheet img {
+  transition: filter 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.contact-sheet[data-negative] img {
+  filter: invert(1) sepia(0.75) saturate(1.7) hue-rotate(-12deg) contrast(0.9);
+}
+.contact-sheet[data-negative] figure:hover img {
+  filter: none;
+}
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: develop linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 42%;
+    }
+    :is(h2, h3, dt).font-display,
+    .label-bar + ul > li,
+    .till-aside h2,
+    .menu-row,
+    dl > div:not(footer *),
+    figcaption {
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+    :is(h2, h3, dt).font-display {
+      --wet: 14px;
+      --sit: 2rem;
+      transform-origin: 0 100%;
+    }
+    .menu-row:focus-within {
+      animation: none;
+    }
+    /* Prints in a row of three hang at different heights and settle level. */
+    @media (min-width: 768px) {
+      .contact-sheet figure {
+        animation: hang linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 55%;
+      }
+      .contact-sheet figure:nth-child(3n + 1) {
+        --hang: 9rem;
+      }
+      .contact-sheet figure:nth-child(3n + 2) {
+        --hang: 4rem;
+      }
+    }
+    .inked {
+      view-timeline: --line block;
+    }
+    .inked > span {
+      animation: ink linear both;
+      animation-timeline: --line;
+      animation-range: entry calc(10% + var(--i) * 6%) cover calc(18% + var(--i) * 3%);
+      --wet: 18px;
+      --sit: 0rem;
+    }
+  }
+}
+@keyframes develop {
+  from { filter: sepia(1) brightness(1.5) contrast(0.45) blur(9px); }
+  55% { filter: sepia(0.7) brightness(1.12) contrast(0.85) blur(1px); }
+}
+@keyframes ink {
+  from { filter: blur(var(--wet, 6px)); translate: 0 var(--sit, 1rem); }
+}
+@keyframes hang {
+  from { translate: 0 var(--hang, 0rem); }
+}
+
 /* Live status dot */
 @keyframes pulseDot {
   0%, 100% { opacity: 1; }
