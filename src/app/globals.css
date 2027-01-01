@@ -198,7 +198,7 @@ html {
   overflow: clip;
   padding: 2rem 1.5rem 2.25rem;
 }
-.hero-words h1 {
+.hero-words h2 {
   font-size: clamp(2.9rem, 13.4vw, 5.5rem);
   line-height: 0.93;
 }
@@ -241,7 +241,7 @@ html {
     justify-content: flex-end;
     padding: 3rem 2.5rem 3.25rem max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem));
   }
-  .hero-words h1 {
+  .hero-words h2 {
     margin-block: auto;
     font-size: clamp(3.4rem, 7.1vw, 8.5rem);
   }
@@ -258,20 +258,6 @@ html {
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
   cursor: pointer;
-}
-.hero-still {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  border-color: rgb(247 244 238 / 0.5);
-  background: #2c2a29;
-  color: var(--color-linen);
-}
-@media (min-width: 768px) {
-  .hero-still {
-    right: auto;
-    left: 1rem;
-  }
 }
 .still-button:hover {
   text-decoration: underline;
@@ -419,8 +405,7 @@ html {
     }
     .hero-plate {
       animation: sink linear both;
-      animation-timeline: scroll();
-      animation-range: 0 100vh;
+      animation-timeline: view();
     }
   }
 }
@@ -860,4 +845,119 @@ footer :focus-visible {
 .drift { border-color: transparent; border-width: 0; }
 @media (forced-colors: active) {
   :is(.border-t, .border-b, .border, .hero) { border-image: none; }
+}
+
+/* The opening film. Alec asked on 2027-01-01 for video back in the openings, with the scroll scenes below. */
+.opening {
+  position: relative;
+  overflow: clip;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100svh - var(--nav-h) - 2.25rem);
+  background: #17120f;
+  color: var(--color-linen);
+}
+.opening-film,
+.opening-film img,
+.hero-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.opening-film img,
+.hero-film {
+  object-fit: cover;
+}
+.hero-film {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.hero-film[data-on] {
+  opacity: 1;
+}
+.opening-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(23 18 15 / 0.94), rgb(23 18 15 / 0.74) 46%, rgb(23 18 15 / 0) 78%);
+}
+.opening-words {
+  position: relative;
+  width: 100%;
+  padding: 2rem 1.5rem 2.5rem;
+}
+.opening-words h1 {
+  font-size: clamp(2.9rem, 13.4vw, 5.5rem);
+  line-height: 0.93;
+}
+.opening .hero-actions a {
+  border-color: var(--color-linen);
+}
+.opening-still {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border-color: rgb(247 244 238 / 0.5);
+  background: #2c2a29;
+  color: var(--color-linen);
+}
+@media (min-width: 768px) {
+  /* The film is upright, so it keeps its own side and melts into the dark of the page. */
+  .opening-film {
+    left: auto;
+    width: 62%;
+  }
+  .opening-film::after {
+    background:
+      linear-gradient(90deg, #17120f, rgb(23 18 15 / 0.72) 26%, rgb(23 18 15 / 0) 58%),
+      linear-gradient(0deg, rgb(23 18 15 / 0.8), rgb(23 18 15 / 0) 34%);
+  }
+  .opening {
+    min-height: max(34rem, calc(100svh - var(--nav-h) - 2.25rem));
+  }
+  .opening-words {
+    padding: 4rem max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem)) 3.25rem;
+  }
+  .opening-words h1 {
+    font-size: clamp(3.6rem, 8.6vw, 9.5rem);
+  }
+}
+@media (min-width: 768px) {
+  .opening-words .hero-lede {
+    max-width: 36ch;
+    margin-top: 2rem;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .opening-film {
+      animation: film-out linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100svh;
+    }
+    .opening-words {
+      animation: words-out linear both;
+      animation-timeline: scroll();
+      animation-range: 25svh 85svh;
+    }
+    .opening-words:focus-within {
+      animation: none;
+    }
+    /* The glasshouse photograph comes up out of the dark. */
+    .hero-photo {
+      animation: come-up linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes film-out {
+  to { transform: translateY(16%) scale(1.06); }
+}
+@keyframes words-out {
+  to { opacity: 0; transform: translateY(-2.5rem); }
+}
+@keyframes come-up {
+  from { opacity: 0; filter: blur(10px) brightness(0.5); }
 }

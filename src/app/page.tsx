@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Greenhouse from "@/components/Greenhouse";
 import Ticket from "@/components/Ticket";
 import Gatherings from "@/components/Gatherings";
 import HomeAbout from "@/components/HomeAbout";
@@ -10,6 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <Ticket />
+      <Greenhouse />
       <Gatherings showHours={false} />
       <HomeAbout />
       <HomeGalleryTeaser />
