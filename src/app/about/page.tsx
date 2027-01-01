@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import RevealOnScroll from "@/components/RevealOnScroll";
+import Leaves from "@/components/Leaves";
 import Photo from "@/components/Photo";
 
 export const metadata: Metadata = {
@@ -9,9 +9,25 @@ export const metadata: Metadata = {
     "Cafe Botanica has been an espresso bar and bakery on Greenhouse Row since 1974. The story behind the space, the sourcing, and the room.",
 };
 
+const STORY = [
+  {
+    label: "Sourcing",
+    body: "The coffee comes from three farms we have bought from for more than a decade. Ethiopia, Guatemala, Colombia. We visit once a year. The bread flour is stone-milled sixty miles north. The produce arrives twice a week from a farm in Decatur that has been supplying us since 1991.",
+  },
+  {
+    label: "The greenhouse",
+    body: "The glass structure at the back of the building predates us by thirty years. We use it to grow the herbs and flowers that go into the Botanicals section of the menu. Nettle, chamomile, mint, lemon verbena. In winter, paperwhites and forced bulbs. Nothing is wasted.",
+  },
+  {
+    label: "The room",
+    body: "Fourteen tables. A long counter with six stools. People come here to think, read, or talk quietly. We have never put in speakers. We do not plan to.",
+  },
+];
+
 export default function About() {
   return (
-    <div>
+    <div className="relative isolate overflow-clip">
+      <Leaves side="right" />
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
@@ -21,7 +37,7 @@ export default function About() {
       </div>
 
       {/* Founding - asymmetric 7/5 grid */}
-      <RevealOnScroll>
+      <div>
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-32">
             <div className="col-span-1 text-center md:col-span-7 md:text-left">
@@ -51,15 +67,13 @@ export default function About() {
 
             {/* Photograph */}
             <div className="col-span-1 md:col-span-5">
-              <div className="mx-auto max-w-sm overflow-hidden border border-espresso md:max-w-none" style={{ aspectRatio: "3/4" }}>
+              <div className="drift aspect-3/4">
                 <Photo
                   src="/photos/gallery-back-window.jpg"
                   alt="Two pendant lamps over a wooden table beside a tall window"
                   width={900}
                   height={1350}
                   sizes="(max-width: 768px) 100vw, 42vw"
-                  className="h-full w-full object-cover"
-                  style={{ filter: "sepia(20%) contrast(105%) saturate(110%)" }}
                 />
               </div>
               <p className="mt-3 text-center font-mono text-eyebrow text-espresso/80 md:text-left">
@@ -68,56 +82,41 @@ export default function About() {
             </div>
           </div>
         </div>
-      </RevealOnScroll>
+      </div>
 
-      {/* Three pillars */}
-      <RevealOnScroll>
-        <div className="border-t border-espresso">
-          <div className="mx-auto max-w-6xl px-6">
-            <RevealOnScroll stagger>
-              <div className="grid grid-cols-1 gap-0 md:grid-cols-3">
-                {[
-                  {
-                    label: "Sourcing",
-                    body: "The coffee comes from three farms we have bought from for more than a decade. Ethiopia, Guatemala, Colombia. We visit once a year. The bread flour is stone-milled sixty miles north. The produce arrives twice a week from a farm in Decatur that has been supplying us since 1991.",
-                  },
-                  {
-                    label: "The Greenhouse",
-                    body: "The glass structure at the back of the building predates us by thirty years. We use it to grow the herbs and flowers that go into the Botanicals section of the menu. Nettle, chamomile, mint, lemon verbena. In winter, paperwhites and forced bulbs. Nothing is wasted.",
-                  },
-                  {
-                    label: "The Room",
-                    body: "Fourteen tables. A long counter with six stools. People come here to think, read, or talk quietly. We have never put in speakers. We do not plan to.",
-                  },
-                ].map(({ label, body }) => (
-                  <div key={label} className="border-t border-espresso pt-8 pb-10 text-center first:border-t-0 md:border-l md:border-t-0 md:px-8 md:text-left first:md:border-l-0 first:md:pl-0 last:md:pr-0">
-                    <h2 className="font-mono text-caption text-terracotta-deep mb-4">
-                      {label}
-                    </h2>
-                    <p className="mx-auto max-w-[480px] font-mono text-body leading-[1.85] text-espresso/85">
-                      {body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </RevealOnScroll>
-          </div>
+      {/* The lean-to at the back, then the rest of the story */}
+      <figure>
+        <div className="drift h-[46svh] border-x-0 lg:h-[78svh]">
+          <Photo
+            src="/photos/greenhouse.jpg"
+            alt="A lean-to greenhouse against a brick wall, full of clay pots, with an arch open to the garden"
+            width={1800}
+            height={1192}
+            sizes="100vw"
+          />
         </div>
-      </RevealOnScroll>
+        <figcaption className="mx-auto max-w-6xl px-6 pt-3 font-mono text-eyebrow text-espresso/80">
+          The greenhouse, June
+        </figcaption>
+      </figure>
 
-      {/* Pull quote */}
-      <RevealOnScroll>
-        <div className="border-t border-b border-espresso my-0">
-          <div className="mx-auto max-w-6xl px-6 py-16 text-center md:py-28 md:text-left">
-            <blockquote className="font-display text-[clamp(1.8rem,5vw,4rem)] font-light leading-[1.1] tracking-[-0.01em] italic mx-auto max-w-4xl md:mx-0">
-              If the door is open, the coffee is on. Sit down.
-            </blockquote>
-            <p className="mt-6 font-mono text-caption text-espresso/80">
-              Margaret Hollis, 1974
-            </p>
+      <dl className="mx-auto max-w-6xl px-6 py-14 md:py-24">
+        {STORY.map(({ label, body }) => (
+          <div key={label} className="grid gap-x-12 gap-y-3 border-t border-espresso py-8 md:grid-cols-12 md:py-12">
+            <dt className="font-display text-h3 font-light leading-none tracking-[-0.02em] md:col-span-5">{label}</dt>
+            <dd className="max-w-[60ch] font-mono text-body leading-[1.85] text-espresso/90 md:col-span-7">{body}</dd>
           </div>
+        ))}
+      </dl>
+
+      <div className="bg-espresso text-linen">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-36">
+          <blockquote className="max-w-4xl font-display text-[clamp(2.4rem,7vw,6rem)] font-light leading-[0.98] tracking-[-0.02em]">
+            If the door is open, the coffee is on. Sit down.
+          </blockquote>
+          <p className="mt-8 font-mono text-body-sm text-linen/80">Margaret Hollis, 1974</p>
         </div>
-      </RevealOnScroll>
+      </div>
     </div>
   );
 }

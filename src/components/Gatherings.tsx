@@ -1,6 +1,5 @@
 import { clock, span } from "@/lib/clock";
 import { hours, nextGatherings } from "@/data/botanica";
-import RevealOnScroll from "./RevealOnScroll";
 
 function formatDate(iso: string): { day: string; month: string; weekday: string } {
   const d = new Date(`${iso}T00:00:00`);
@@ -29,25 +28,18 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
       <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-28">
         {/* Gatherings list */}
         <div className={showHours ? "md:col-span-7" : "md:col-span-9"}>
-          <RevealOnScroll direction="fade">
+          <div>
             <div className="label-bar border-b border-espresso py-4 font-mono text-body-sm">
               <h2 className="font-mono text-body-sm">{heading}</h2>
               <span className="text-espresso/80">By reservation</span>
             </div>
-          </RevealOnScroll>
+          </div>
 
             <ul>
-              {upcoming.map((g, i) => {
+              {upcoming.map((g) => {
                 const { day, month, weekday } = formatDate(g.date);
                 return (
-                  <RevealOnScroll
-                    as="li"
-                    key={g.title}
-                    direction="up"
-                    delay={i * 100}
-                    threshold={0.1}
-                    className="flex gap-5 border-b border-espresso/20 py-6"
-                  >
+                  <li key={g.title} className="flex gap-5 border-b border-espresso/20 py-6">
                     <div className="w-16 shrink-0 border-r border-espresso/20 pr-4 text-center">
                       <div className="font-display text-4xl font-light leading-none">
                         {day}
@@ -67,14 +59,14 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
                         {g.detail}
                       </p>
                     </div>
-                  </RevealOnScroll>
+                  </li>
                 );
               })}
             </ul>
         </div>
 
         {showHours && (
-        <RevealOnScroll className="md:col-span-5 md:col-start-9" direction="right" delay={180}>
+        <div className="md:col-span-5 md:col-start-9">
           <aside aria-labelledby="hours-heading" className="mx-auto max-w-sm border border-espresso md:max-w-none">
             <h2 id="hours-heading" className="border-b border-espresso px-5 py-4 text-center font-mono text-body-sm md:text-left">
               Hours
@@ -100,7 +92,7 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
               {hours.note}
             </p>
           </aside>
-        </RevealOnScroll>
+        </div>
         )}
       </div>
     </section>

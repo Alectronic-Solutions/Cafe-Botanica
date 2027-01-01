@@ -1,5 +1,6 @@
 import { span } from "@/lib/clock";
 import Link from 'next/link'
+import StillButton from './StillButton'
 import {
   cafeName,
   cafeAddress,
@@ -46,7 +47,7 @@ export default function SiteFooter() {
             </a>
             <a
               href="mailto:hello@cafebotanica.example"
-              className="mt-1 block font-mono text-body md:max-lg:text-[0.8125rem] text-linen/80 hover:text-terracotta-light transition-colors duration-150"
+              className="mt-1 block py-1 font-mono text-body md:max-lg:text-[0.8125rem] text-linen/80 hover:text-terracotta-light transition-colors duration-150"
             >
               hello@cafebotanica.example
             </a>
@@ -126,6 +127,7 @@ export default function SiteFooter() {
                 {label}
               </Link>
             ))}
+            <StillButton className="border-linen/40 text-linen/80" />
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 import { span } from "@/lib/clock";
 import type { Metadata } from "next";
+import Leaves from "@/components/Leaves";
 import ContactForm from "@/components/ContactForm";
-import RevealOnScroll from "@/components/RevealOnScroll";
 import {
   cafeAddress,
   cafeCity,
@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div>
+    <div className="relative isolate overflow-clip">
+      <Leaves side="right" />
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
@@ -34,17 +35,17 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-y-16 py-14 md:grid-cols-12 md:gap-x-10 md:py-28">
 
           {/* Left - form */}
-          <RevealOnScroll className="md:col-span-7">
+          <div className="md:col-span-7">
             <div>
               <h1 className="mb-10 text-center font-display text-[clamp(2.75rem,9vw,4.5rem)] font-light leading-[0.95] tracking-[-0.02em] md:text-left">
                 Write to us.
               </h1>
               <ContactForm />
             </div>
-          </RevealOnScroll>
+          </div>
 
           {/* Right - info */}
-          <RevealOnScroll className="md:col-span-4 md:col-start-9" delay={150}>
+          <div className="md:col-span-4 md:col-start-9">
             <div className="space-y-10 border-t border-espresso pt-12 text-center md:border-t-0 md:pt-0 md:text-left">
               {/* Address */}
               <div>
@@ -99,7 +100,7 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-          </RevealOnScroll>
+          </div>
 
         </div>
 

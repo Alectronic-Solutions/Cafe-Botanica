@@ -76,12 +76,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Mark the document as JS-enabled before paint so the scroll-reveal
-            styles only hide content when they can actually reveal it again.
-            Without JS (or before hydration) content stays visible. */}
+        {/* Puts back the visitor's "Pause motion" choice before anything paints. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html: "try{localStorage.getItem('botanica-still')==='1'&&document.documentElement.classList.add('still')}catch{}",
           }}
         />
       </head>

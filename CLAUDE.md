@@ -45,3 +45,9 @@ The `frontend-design` skill warns that "cream background + high-contrast serif +
 - The prints on the till receipt (`public/till/`) are real photographs turned into one-bit dots, like a thermal printer. The brick wall behind it (`src/app/till/wall.webp`) is a photograph too. Keep new pictures photographic, never drawn.
 - `SampleBar.tsx` is the thin bar at the top that visitors can close. The fictional business line in the footer stays either way.
 - `public/chat-profile.json` is what the chat knows. Update it when the menu, `visit`, hours or allergy lines in `src/data/botanica.ts` change.
+
+## Movement
+- The opening photograph (`public/hero-*`, Pexels 30567393) is redrawn on a canvas by `heroScene.ts`: the leaves breathe and steam rises from the cup. `hero-leaves.webp` marks which parts are leaf. It starts after the page loads.
+- `Leaves.tsx` lays shadows of a real palm and a real branch (`src/app/light/`) on the linen. Keep them faint enough that text contrast holds.
+- Everything that moves by itself stops with the "Pause motion" button (`StillButton.tsx`, in the hero and the footer) and never starts for visitors who ask for reduced motion.
+- `.drift`, `.strip`, `.ink-row` and `.menu-dots` in `globals.css` move only with the scroll, in CSS alone. Never hide text and fade it in.

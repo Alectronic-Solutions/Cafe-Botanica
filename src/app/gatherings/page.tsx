@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Leaves from "@/components/Leaves";
 import Gatherings from "@/components/Gatherings";
-import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/gatherings` },
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function GatheringsPage() {
   return (
-    <div className="overflow-x-clip">
+    <div className="relative isolate overflow-clip">
+      <Leaves kind="branch" side="right" />
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
@@ -20,20 +21,20 @@ export default function GatheringsPage() {
         </div>
       </div>
 
-      <RevealOnScroll direction="fade">
+      <div>
         <div className="mx-auto max-w-6xl px-6 pt-14 text-center md:pt-24 md:text-left">
           <h1 className="font-display text-[clamp(2.75rem,9vw,5.5rem)] font-light leading-[0.95] tracking-[-0.02em]">
             Small tables,
             <br />
-            <span className="italic">long evenings.</span>
+            long evenings.
           </h1>
         </div>
-      </RevealOnScroll>
+      </div>
 
       <Gatherings heading="On the calendar" />
 
       {/* How to reserve */}
-      <RevealOnScroll>
+      <div>
         <div className="border-t border-espresso">
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
@@ -87,7 +88,7 @@ export default function GatheringsPage() {
             </div>
           </div>
         </div>
-      </RevealOnScroll>
+      </div>
     </div>
   );
 }

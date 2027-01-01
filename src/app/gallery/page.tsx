@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Leaves from "@/components/Leaves";
 import FilmGallery, { type FilmFrame } from "@/components/FilmGallery";
-import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/gallery` },
@@ -23,7 +23,8 @@ const frames: FilmFrame[] = [
 
 export default function GalleryPage() {
   return (
-    <div>
+    <div className="relative isolate overflow-clip">
+      <Leaves side="right" />
       {/* Label bar */}
       <div className="mx-auto max-w-6xl px-6">
         <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
@@ -33,7 +34,7 @@ export default function GalleryPage() {
       </div>
 
       {/* Intro */}
-      <RevealOnScroll>
+      <div>
         <div className="mx-auto max-w-6xl px-6 pt-14 pb-12 md:pt-16">
           <div className="grid grid-cols-1 text-center md:grid-cols-12 md:text-left">
             <div className="md:col-span-7">
@@ -48,14 +49,14 @@ export default function GalleryPage() {
             </div>
           </div>
         </div>
-      </RevealOnScroll>
+      </div>
 
       {/* Gallery grid */}
-      <RevealOnScroll>
+      <div>
         <div className="pb-24">
           <FilmGallery frames={frames} />
         </div>
-      </RevealOnScroll>
+      </div>
     </div>
   );
 }

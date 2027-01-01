@@ -67,7 +67,7 @@ export default function Ticket() {
             <div className="till-part" key={cat.name}>
               <div className="till-aside">
                 <div className="till-photo">
-                  <Photo {...photo} sizes="(max-width: 899px) 1px, 34vw" className="film-frame h-full w-full object-cover" />
+                  <Photo {...photo} sizes="(max-width: 899px) 1px, 34vw" className="h-full w-full object-cover" />
                 </div>
                 <p className="mt-5 max-w-[34ch] font-mono text-body leading-[1.8] text-linen/85">{cat.note}</p>
               </div>
