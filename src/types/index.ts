@@ -7,6 +7,8 @@ export interface MenuItem {
   name: string;
   /** Compact 13px receipt-style description. One grounded sentence. */
   description: string;
+  /** What it is made with that people can be allergic to. */
+  contains?: string;
   /** Price in whole dollars, rendered with a leading currency mark. */
   price: number;
   /** Optional terracotta tag for a single notable item per category. */

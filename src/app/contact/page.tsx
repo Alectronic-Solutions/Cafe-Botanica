@@ -9,6 +9,7 @@ import {
   cafePostal,
   cafePhone,
   hours,
+  visit,
 } from "@/data/botanica";
 
 export const metadata: Metadata = {
@@ -101,6 +102,21 @@ export default function ContactPage() {
           </RevealOnScroll>
 
         </div>
+
+        {/* Before you come: the questions the phone gets */}
+        <section aria-labelledby="visit-heading" className="grid grid-cols-1 gap-y-8 border-t border-espresso py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
+          <h2 id="visit-heading" className="text-center font-display text-h2 font-light leading-[0.98] tracking-[-0.02em] md:col-span-4 md:text-left">
+            Before you come.
+          </h2>
+          <dl className="font-mono text-body leading-[1.8] md:col-span-8">
+            {visit.map((v) => (
+              <div key={v.q} className="grid gap-x-8 gap-y-1 border-b border-espresso/15 py-4 first:pt-0 last:border-b-0 sm:grid-cols-[14rem_minmax(0,1fr)]">
+                <dt className="font-bold">{v.q}</dt>
+                <dd className="text-espresso/85">{v.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
     </div>
   );

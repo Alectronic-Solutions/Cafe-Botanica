@@ -14,6 +14,12 @@ export default function NavMobileToggle() {
   const open = openOn === pathname
   const status = useOpenStatus()
   const buttonRef = useRef<HTMLButtonElement>(null)
+  // The sheet starts where the header ends, which is lower while the sample bar shows.
+  const [top, setTop] = useState<number | null>(null)
+  const toggle = () => {
+    setTop(buttonRef.current?.closest('nav')?.getBoundingClientRect().bottom ?? null)
+    setOpenOn(open ? null : pathname)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -42,7 +48,7 @@ export default function NavMobileToggle() {
     <div className="md:hidden">
       <button
         ref={buttonRef}
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={toggle}
         className="text-espresso w-11 h-11 flex items-center justify-center -mr-2.5"
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
@@ -69,6 +75,7 @@ export default function NavMobileToggle() {
       {open && (
         <div
           id="mobile-menu"
+          style={top === null ? undefined : { top }}
           className="menu-sheet fixed inset-x-0 top-(--nav-h) bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-linen"
         >
           <ul className="flex flex-1 flex-col justify-center px-6 py-8">

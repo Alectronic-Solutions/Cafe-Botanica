@@ -21,7 +21,7 @@ const PHOTOS: Record<string, { src: string; alt: string; width: number; height: 
   Botanicals: { src: "/photos/gallery-east-wall.jpg", alt: "Broad green leaves in front of the east wall", width: 900, height: 1260 },
 };
 
-/* The drawing under each heading, cut into strips so that it bends with the paper. */
+/* The photograph printed under each heading, cut into strips so that it bends with the paper. */
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const DRAWINGS: Record<string, string> = { Morning: "cup", Midday: "tartine", Bakery: "loaf", Botanicals: "sprig" };
 const STRIPS = [0, 1, 2, 3];

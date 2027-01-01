@@ -45,6 +45,7 @@ export const menu: MenuCategory[] = [
       {
         name: "Linen Latte",
         description: "Espresso and steamed milk, no flavoring, dusted with nutmeg.",
+        contains: "milk",
         price: 6,
         tag: "house favorite",
         isAvailable: true,
@@ -52,12 +53,14 @@ export const menu: MenuCategory[] = [
       {
         name: "Soft Scramble",
         description: "Three eggs, cultured butter, chives, sourdough toast.",
+        contains: "egg, milk, wheat",
         price: 11,
         isAvailable: true,
       },
       {
         name: "Steel-Cut Oats",
         description: "Slow oats, stewed apple, toasted walnut, a little cream.",
+        contains: "walnut, milk",
         price: 8,
         isAvailable: true,
       },
@@ -70,18 +73,21 @@ export const menu: MenuCategory[] = [
       {
         name: "Garden Tartine",
         description: "Whipped ricotta, shaved radish, herbs, olive oil on rye.",
+        contains: "milk, rye, wheat",
         price: 13,
         isAvailable: true,
       },
       {
         name: "Lentil Bowl",
         description: "Braised lentils, roasted carrot, yogurt, charred lemon.",
+        contains: "milk",
         price: 14,
         isAvailable: true,
       },
       {
         name: "Pressed Ham",
         description: "Country ham, gruyere, grain mustard, pickled onion.",
+        contains: "pork, milk, mustard, wheat",
         price: 13,
         isAvailable: true,
       },
@@ -100,6 +106,7 @@ export const menu: MenuCategory[] = [
       {
         name: "Cardamom Bun",
         description: "Laminated dough, ground cardamom, pearl sugar.",
+        contains: "wheat, milk, egg",
         price: 5,
         tag: "sells out early",
         isAvailable: true,
@@ -107,18 +114,21 @@ export const menu: MenuCategory[] = [
       {
         name: "Apple Crumble Pie",
         description: "Tart apples, oat and brown sugar crumble, by the slice.",
+        contains: "wheat, milk",
         price: 6,
         isAvailable: true,
       },
       {
         name: "Seeded Loaf",
         description: "Whole grain, long ferment, sunflower and flax. Whole or half.",
+        contains: "wheat, seeds",
         price: 9,
         isAvailable: true,
       },
       {
         name: "Dark Cookie",
         description: "Rye flour, bittersweet chocolate, flaked salt.",
+        contains: "rye, milk, egg",
         price: 4,
         isAvailable: true,
       },
@@ -207,3 +217,15 @@ export const hours: OperatingHours = {
   ],
   note: "Kitchen closes thirty minutes before the room does.",
 };
+
+/** The things people ring up to ask. */
+export const visit = [
+  { q: "Parking", a: "Free on Greenhouse Row until 9 am, metered after. There is a bike rack by the door." },
+  { q: "Getting in", a: "One level entrance, no step. The restroom has grab rails and room to turn a wheelchair." },
+  { q: "Laptops and dogs", a: "Laptops are fine until eleven. Dogs are fine on the bench outside." },
+  { q: "Whole loaves and pies", a: "Ring by noon and we hold one for the next morning." },
+  { q: "Paying", a: "Card, phone, or cash." },
+] as const;
+
+export const allergyNote =
+  "We bake and cook with wheat, milk, eggs, and nuts in one small kitchen, so we can't promise any plate is free of them. Tell the counter about an allergy before you order.";

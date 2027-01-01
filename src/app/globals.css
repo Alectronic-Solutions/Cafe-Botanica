@@ -276,13 +276,19 @@ body:has(.till) {
   line-height: 1;
   letter-spacing: -0.01em;
 }
-/* Food drawn in dots, the only way a till printer can draw. */
+/* Photographs printed in dots, the only way a till printer can print one. */
+.till-drawing {
+  container-type: inline-size;
+}
 .till-drawing > .till-row,
 .till-drawing + ul > .till-row:first-child {
   box-shadow: 0 5px 0 var(--edge);
 }
 .till-ink {
   aspect-ratio: 392 / 42;
+  /* Whole pixels, so no pale line shows where two strips meet. */
+  height: round(calc((100cqi - 2.5rem) * 42 / 392), 1px);
+  width: 100%;
   background-size: 100% 400%;
 }
 .till-item {

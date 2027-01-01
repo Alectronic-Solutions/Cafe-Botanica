@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Space_Mono } from "next/font/google";
 import "./globals.css";
+import "./sample-bar.css";
+import SampleBar from "@/components/SampleBar";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { cafeName, siteOrigin, siteUrl } from "@/data/botanica";
@@ -90,6 +92,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <SampleBar />
         <SiteNav />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

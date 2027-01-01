@@ -40,3 +40,8 @@ Write like a quietly confident barista. Short, grounded sentences with varied rh
 
 ## Note on the design-default tension
 The `frontend-design` skill warns that "cream background + high-contrast serif + terracotta accent" is a common AI default. This brief pins those tokens deliberately, so the brief wins. The aesthetic risk is spent on the signature element: a real receipt ledger where monospace alignment and hard 1px rules carry the menu's structure.
+
+## Pictures and the sample bar
+- The prints on the till receipt (`public/till/`) are real photographs turned into one-bit dots, like a thermal printer. The brick wall behind it (`src/app/till/wall.webp`) is a photograph too. Keep new pictures photographic, never drawn.
+- `SampleBar.tsx` is the thin bar at the top that visitors can close. The fictional business line in the footer stays either way.
+- `public/chat-profile.json` is what the chat knows. Update it when the menu, `visit`, hours or allergy lines in `src/data/botanica.ts` change.

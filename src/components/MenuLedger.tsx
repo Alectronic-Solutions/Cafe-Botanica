@@ -1,4 +1,4 @@
-import { menu } from "@/data/botanica";
+import { allergyNote, menu } from "@/data/botanica";
 import type { MenuCategory } from "@/types";
 import RevealOnScroll from "./RevealOnScroll";
 import Photo from "./Photo";
@@ -25,7 +25,7 @@ function DotLeader() {
   );
 }
 
-function Row({ name, description, price, tag, isAvailable }: MenuCategory["items"][number]) {
+function Row({ name, description, contains, price, tag, isAvailable }: MenuCategory["items"][number]) {
   return (
     <li className={`menu-row py-4 border-b border-[rgba(44,42,41,0.12)] last:border-b-0 ${isAvailable ? "" : "opacity-40"}`}>
       <div className="flex items-baseline">
@@ -52,6 +52,7 @@ function Row({ name, description, price, tag, isAvailable }: MenuCategory["items
       )}
       <p className="mt-2 font-mono text-body-sm tracking-tight leading-relaxed text-espresso/80 max-w-full">
         {description}
+        {contains && <span className="block text-espresso/80">Contains {contains}.</span>}
       </p>
     </li>
   );
@@ -129,7 +130,8 @@ export default function MenuLedger() {
 
         <RevealOnScroll direction="fade" delay={100}>
           <div className="border-t border-[rgba(44,42,41,0.18)] pt-4 pb-14 font-mono text-caption leading-relaxed text-espresso/80 text-center md:text-right">
-            All items seasonal. Menu changes without notice.
+            <p>All items seasonal. Menu changes without notice.</p>
+            <p className="mx-auto mt-3 max-w-[62ch] md:mr-0">{allergyNote}</p>
           </div>
         </RevealOnScroll>
       </div>
