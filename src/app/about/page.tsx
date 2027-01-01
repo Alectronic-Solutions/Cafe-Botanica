@@ -18,7 +18,7 @@ const STORY = [
   },
   {
     label: "The greenhouse",
-    body: "The glass structure at the back of the building predates us by thirty years. We use it to grow the herbs and flowers that go into the Botanicals section of the menu. Nettle, chamomile, mint, lemon verbena. In winter, paperwhites and forced bulbs. Nothing is wasted.",
+    body: "The glass structure at the back of the building predates us by thirty years. We use it to grow the herbs and flowers that go into the Botanicals section of the menu. Nettle, chamomile, mint, lemon verbena. In winter, paperwhites and forced bulbs.",
   },
   {
     label: "The room",
@@ -30,24 +30,16 @@ export default function About() {
   return (
     <div className="relative isolate overflow-clip">
       <Leaves side="right" />
-      {/* Label bar */}
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
-          <span>The Story</span>
-          <span>Est. 1974</span>
-        </div>
-      </div>
-
       {/* Founding - asymmetric 7/5 grid */}
       <div>
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-32">
-            <div className="col-span-1 text-center md:col-span-7 md:text-left">
+            <div className="col-span-1 md:col-span-7">
               <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-light leading-[0.95] tracking-[-0.02em]">
                 A place that does<br />
                 not hurry.
               </h1>
-              <div className="mx-auto mt-10 max-w-[480px] space-y-5 font-mono text-body leading-[1.85] text-espresso/85 md:mx-0">
+              <div className="mt-10 max-w-[480px] space-y-5 font-mono text-body leading-[1.85] text-espresso/85">
                 <p>
                   Margaret Hollis opened the doors on Greenhouse Row in the autumn of 1974.
                   The neighborhood was quiet then. A few artists, a print shop, the
@@ -55,9 +47,9 @@ export default function About() {
                   La Pavoni and sold bread she baked in a rented kitchen before dawn.
                 </p>
                 <p>
-                  The space has changed hands twice since then, each time to someone who
-                  understood what it was trying to be. Not a concept. Not a brand. A room
-                  where the morning moves slowly and the coffee is worth paying attention to.
+                  The cafe has changed hands twice since then. Both buyers were regulars
+                  first. They kept the counter, the hours and the cardamom bun, and added
+                  the evening suppers.
                 </p>
                 <p>
                   We grow herbs and a few flowers in the greenhouse attached to the rear
@@ -78,7 +70,7 @@ export default function About() {
                   sizes="(max-width: 768px) 100vw, 42vw"
                 />
               </div>
-              <p className="mt-3 text-center font-mono text-eyebrow text-espresso/80 md:text-left">
+              <p className="mt-3 font-mono text-eyebrow text-espresso/80">
                 118 Greenhouse Row
               </p>
             </div>
@@ -107,10 +99,10 @@ export default function About() {
 
       <div className="bg-espresso text-linen">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-36">
-          <blockquote className="max-w-4xl font-display text-[clamp(2.4rem,7vw,6rem)] font-light leading-[0.98] tracking-[-0.02em]">
-            <Inked text="If the door is open, the coffee is on. Sit down." />
-          </blockquote>
-          <p className="mt-8 font-mono text-body-sm text-linen/80">Margaret Hollis, 1974</p>
+          <p className="max-w-4xl font-display text-[clamp(2.4rem,7vw,6rem)] font-light leading-[0.98] tracking-[-0.02em]">
+            <Inked text="Her second-hand machine still pulls the first shot of the day." />
+          </p>
+          <p className="mt-8 font-mono text-body-sm text-linen/80">Behind the counter since 1974</p>
         </div>
       </div>
     </div>

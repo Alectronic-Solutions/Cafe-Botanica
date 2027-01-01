@@ -23,7 +23,7 @@ export default function Greenhouse() {
     <section className="hero" aria-labelledby="greenhouse-heading">
       <div className="hero-words">
         <Leaves />
-        <h2 id="greenhouse-heading" className="font-display font-medium tracking-[-0.02em]">
+        <h2 id="greenhouse-heading" className="font-display font-light tracking-[-0.02em]">
           The green things
           <br />
           grow out back.

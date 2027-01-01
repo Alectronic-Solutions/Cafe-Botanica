@@ -63,9 +63,9 @@ function Category({ name, note, items }: MenuCategory) {
   return (
     <section aria-labelledby={`menu-${name.toLowerCase()}`} className="border-t border-espresso pt-10 pb-14 md:pt-16 md:pb-24">
       <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 pb-6 md:pb-10">
-        <h3 id={`menu-${name.toLowerCase()}`} className="font-display text-display font-light leading-[0.9] tracking-[-0.03em]">
+        <h2 id={`menu-${name.toLowerCase()}`} className="font-display text-display font-light leading-[0.9] tracking-[-0.03em]">
           {name}
-        </h3>
+        </h2>
         <p className="max-w-[34ch] font-mono text-body-sm leading-[1.7] text-espresso/80">{note}</p>
       </div>
       <div className="grid grid-cols-1 gap-y-6 md:grid-cols-12 md:gap-x-12">
@@ -97,22 +97,14 @@ export default function MenuLedger() {
   return (
     <section id="menu" className="py-2">
       <div className="mx-auto max-w-6xl px-6">
-        {/* Ledger header */}
-        <div>
-          <div className="label-bar border-b border-[rgba(44,42,41,0.18)] pb-4 pt-6 md:pt-14 font-mono text-caption text-espresso/80">
-            <h2 className="font-mono text-caption">The Ledger</h2>
-            <span>Prices in USD</span>
-          </div>
-        </div>
-
         {menu.map((category) => (
           <Category key={category.name} {...category} />
         ))}
 
         <div>
-          <div className="border-t border-[rgba(44,42,41,0.18)] pt-4 pb-14 font-mono text-caption leading-relaxed text-espresso/80 text-center md:text-right">
+          <div className="border-t border-[rgba(44,42,41,0.18)] pt-4 pb-14 font-mono text-caption leading-relaxed text-espresso/80 md:text-right">
             <p>All items seasonal. Menu changes without notice.</p>
-            <p className="mx-auto mt-3 max-w-[62ch] md:mr-0">{allergyNote}</p>
+            <p className="mt-3 max-w-[62ch] md:ml-auto">{allergyNote}</p>
           </div>
         </div>
       </div>

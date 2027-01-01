@@ -14,20 +14,12 @@ export default function GatheringsPage() {
   return (
     <div className="relative isolate overflow-clip">
       <Leaves kind="branch" side="right" />
-      {/* Label bar */}
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
-          <span>Gatherings</span>
-          <span>By reservation only</span>
-        </div>
-      </div>
-
       <div>
-        <div className="mx-auto max-w-6xl px-6 pt-14 text-center md:pt-24 md:text-left">
+        <div className="mx-auto max-w-6xl px-6 pt-14 md:pt-24">
           <h1 className="font-display text-[clamp(2.75rem,9vw,5.5rem)] font-light leading-[0.95] tracking-[-0.02em]">
-            Small tables,
+            Evenings at the
             <br />
-            long evenings.
+            long table
           </h1>
         </div>
       </div>
@@ -49,11 +41,11 @@ export default function GatheringsPage() {
         <div>
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
-              <div className="text-center md:col-span-7 md:text-left">
+              <div className="md:col-span-7">
                 <h2 className="mb-6 font-display text-h2 font-light leading-[0.98] tracking-[-0.02em]">
                   How to reserve
                 </h2>
-                <div className="mx-auto max-w-[480px] space-y-4 font-mono text-body leading-[1.85] text-espresso/85 md:mx-0">
+                <div className="max-w-[480px] space-y-4 font-mono text-body leading-[1.85] text-espresso/85">
                   <p>
                     All gatherings are small. The largest table seats sixteen. Write us
                     with your name, how many seats you need, and which event. We will
@@ -76,20 +68,19 @@ export default function GatheringsPage() {
               </div>
 
               <div className="md:col-span-5 md:col-start-9">
-                <div className="mx-auto max-w-sm border border-espresso p-6 md:max-w-none">
-                  <h2 className="mb-4 font-display text-h3 font-light leading-none">
+                <div>
+                  <h2 className="mb-5 font-display text-h3 font-light leading-none">
                     What to expect
                   </h2>
-                  <ul className="font-mono text-body leading-[1.9] text-espresso/85 space-y-2">
+                  <ul className="font-mono text-body leading-[1.7] text-espresso/85">
                     {[
                       "Small groups of 10 to 16 seats",
                       "Doors open fifteen minutes before start",
-                      "Duration: two to three hours",
+                      "Two to three hours, start to finish",
                       "Food and drink are in the price",
                       "Wheelchair accessible",
                     ].map((item) => (
-                      <li key={item} className="flex gap-3">
-                        <span className="text-terracotta-deep shrink-0" aria-hidden>·</span>
+                      <li key={item} className="border-b border-espresso py-3 last:border-b-0">
                         {item}
                       </li>
                     ))}

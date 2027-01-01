@@ -36,15 +36,15 @@ const sections = [
 export default function AccessibilityPage() {
   return (
     <div className="mx-auto max-w-3xl px-6">
-      <div className="label-bar border-b border-espresso py-4 font-mono text-eyebrow">
-        <h1 className="font-mono text-eyebrow">Accessibility</h1>
-        <span className="text-espresso/80">Last updated December 2026</span>
+      <div className="border-b border-espresso pb-8 pt-14 md:pt-20">
+        <h1 className="font-display text-[clamp(2.75rem,9vw,5.5rem)] font-light leading-[0.95] tracking-[-0.02em]">Accessibility</h1>
+        <p className="mt-5 font-mono text-body-sm text-espresso/80">Last updated January 2027</p>
       </div>
 
-      <div className="space-y-10 py-16 font-mono text-body-sm leading-[1.9] text-espresso/80">
+      <div className="space-y-10 py-12 font-mono text-body leading-[1.9] text-espresso/80">
         {sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="mb-4 font-mono text-eyebrow text-terracotta-deep">{section.heading}</h2>
+            <h2 className="mb-3 font-display text-[1.75rem] font-light leading-tight text-espresso">{section.heading}</h2>
             {section.text.map((line) => (
               <p key={line} className="mt-4 first-of-type:mt-0">{line}</p>
             ))}

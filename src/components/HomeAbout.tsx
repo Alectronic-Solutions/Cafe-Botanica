@@ -22,8 +22,7 @@ export default function HomeAbout() {
             <Inked text="If the door is open, the coffee is on. Sit down." />
           </blockquote>
           <p className="mt-8 max-w-[44ch] font-mono text-body leading-[1.9] text-espresso/90">
-            Margaret Hollis opened the doors in the autumn of 1974. The space has changed hands twice since then, each
-            time to someone who understood what it was trying to be.
+            Margaret Hollis wrote that on a card in the window in the autumn of 1974. The card is still there.
           </p>
           <Link href="/about" className="ink-link mt-8">
             Read the story

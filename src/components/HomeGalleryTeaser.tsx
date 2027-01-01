@@ -16,7 +16,7 @@ export default function HomeGalleryTeaser() {
     <section aria-labelledby="gallery-heading" className="strip border-t border-espresso/20">
       <div className="mx-auto flex max-w-6xl flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-6 pt-14 pb-8 md:pt-24 md:pb-12">
         <h2 id="gallery-heading" className="font-display text-h2 font-light leading-none tracking-[-0.02em]">
-          The room, mostly unposed.
+          The room, mostly unposed
         </h2>
         <Link href="/gallery" className="ink-link">
           All photographs

@@ -39,7 +39,7 @@ export default function FilmGallery({ frames, heading }: FilmGalleryProps) {
         <button type="button" className="still-button hover:bg-espresso hover:text-linen" onClick={() => setNegative(!negative)}>
           {negative ? "Develop the prints" : "Show the negatives"}
         </button>
-        <span className="text-espresso/85">{negative ? "Point at one, or tap it, to develop it." : "Shot on film, more or less."}</span>
+        {negative && <span className="text-espresso/85">Point at one, or tap it, to develop it.</span>}
       </p>
       <div data-negative={negative || undefined} className="contact-sheet grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-12 md:gap-y-12">
         {frames.map(({ src, alt, caption, span = 4, width = 900, height = 600 }) => (

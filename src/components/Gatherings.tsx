@@ -28,14 +28,12 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
       <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-28">
         {/* Gatherings list */}
         <div className={showHours ? "md:col-span-7" : "md:col-span-9"}>
-          <div>
-            <div className="label-bar border-b border-espresso py-4 font-mono text-body-sm">
-              <h2 className="font-mono text-body-sm">{heading}</h2>
-              <span className="text-espresso/80">By reservation</span>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-espresso pb-5">
+              <h2 className="font-display text-h2 font-light leading-none tracking-[-0.02em]">{heading}</h2>
+              <span className="font-mono text-body-sm text-espresso/80">By reservation</span>
             </div>
-          </div>
 
-            <ul>
+            <ul className="ink-list">
               {upcoming.map((g) => {
                 const { day, month, weekday } = formatDate(g.date);
                 return (
@@ -67,8 +65,8 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
 
         {showHours && (
         <div className="md:col-span-5 md:col-start-9">
-          <aside aria-labelledby="hours-heading" className="mx-auto max-w-sm border border-espresso md:max-w-none">
-            <h2 id="hours-heading" className="border-b border-espresso px-5 py-4 text-center font-mono text-body-sm md:text-left">
+          <aside aria-labelledby="hours-heading" className="border border-espresso">
+            <h2 id="hours-heading" className="border-b border-espresso px-5 py-4 font-display text-[1.75rem] font-light leading-none">
               Hours
             </h2>
             <dl className="px-5 py-2">
@@ -88,7 +86,7 @@ export default function Gatherings({ heading = "Gatherings", showHours = true }:
                 </div>
               ))}
             </dl>
-            <p className="border-t border-espresso px-5 py-4 text-center font-mono text-body-sm leading-snug text-espresso/80 md:text-left">
+            <p className="border-t border-espresso px-5 py-4 font-mono text-body-sm leading-snug text-espresso/80">
               {hours.note}
             </p>
           </aside>

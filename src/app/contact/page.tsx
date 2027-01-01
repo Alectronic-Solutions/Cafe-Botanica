@@ -24,22 +24,14 @@ export default function ContactPage() {
   return (
     <div className="relative isolate overflow-clip">
       <Leaves side="right" />
-      {/* Label bar */}
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
-          <span>Contact</span>
-          <span>Lodi, CA</span>
-        </div>
-      </div>
-
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid grid-cols-1 gap-y-16 py-14 md:grid-cols-12 md:gap-x-10 md:py-28">
 
           {/* Left - form */}
           <div className="md:col-span-7">
             <div>
-              <h1 className="mb-10 text-center font-display text-[clamp(2.75rem,9vw,4.5rem)] font-light leading-[0.95] tracking-[-0.02em] md:text-left">
-                Write to us.
+              <h1 className="mb-10 font-display text-[clamp(2.75rem,9vw,6.5rem)] font-light leading-[0.95] tracking-[-0.02em]">
+                Write to us
               </h1>
               <ContactForm />
             </div>
@@ -47,12 +39,10 @@ export default function ContactPage() {
 
           {/* Right - info */}
           <div className="md:col-span-4 md:col-start-9">
-            <div className="space-y-10 border-t border-espresso pt-12 text-center md:border-t-0 md:pt-0 md:text-left">
+            <div className="space-y-10 border-t border-espresso pt-12 md:border-t-0 md:pt-0">
               {/* Address */}
               <div>
-                <p className="font-mono text-caption text-terracotta-deep mb-3">
-                  Find us
-                </p>
+                <h2 className="mb-3 font-display text-[1.75rem] font-light leading-none">Find us</h2>
                 <address className="font-mono text-body leading-[1.9] not-italic text-balance text-espresso/85">
                   {cafeAddress}<br />
                   {cafeCity}, {cafeRegion} {cafePostal}
@@ -67,10 +57,8 @@ export default function ContactPage() {
 
               {/* Hours */}
               <div>
-                <p className="font-mono text-caption text-terracotta-deep mb-3">
-                  Hours
-                </p>
-                <dl id="hours" className="mx-auto max-w-xs text-left font-mono text-body leading-[1.9] md:mx-0 md:max-w-none">
+                <h2 className="mb-3 font-display text-[1.75rem] font-light leading-none">Hours</h2>
+                <dl id="hours" className="font-mono text-body leading-[1.9]">
                   {hours.schedule.map((d) => (
                     <div key={d.day} className="flex justify-between gap-4 border-b border-espresso/15 py-2 last:border-b-0">
                       <dt className="text-espresso/80">{d.day}</dt>
@@ -90,9 +78,7 @@ export default function ContactPage() {
 
               {/* Email */}
               <div>
-                <p className="font-mono text-caption text-terracotta-deep mb-3">
-                  Email
-                </p>
+                <h2 className="mb-3 font-display text-[1.75rem] font-light leading-none">Email</h2>
                 <a
                   href="mailto:hello@cafebotanica.example"
                   className="font-mono text-body [overflow-wrap:anywhere] text-espresso/85 hover:text-terracotta-deep transition-colors duration-150"
@@ -118,8 +104,8 @@ export default function ContactPage() {
       <div className="mx-auto max-w-6xl px-6">
         {/* Before you come: the questions the phone gets */}
         <section aria-labelledby="visit-heading" className="grid grid-cols-1 gap-y-8 py-14 md:grid-cols-12 md:gap-x-10 md:py-20">
-          <h2 id="visit-heading" className="text-center font-display text-h2 font-light leading-[0.98] tracking-[-0.02em] md:col-span-4 md:text-left">
-            Before you come.
+          <h2 id="visit-heading" className="font-display text-h2 font-light leading-[0.98] tracking-[-0.02em] md:col-span-4">
+            Before you come
           </h2>
           <dl className="font-mono text-body leading-[1.8] md:col-span-8">
             {visit.map((v) => (

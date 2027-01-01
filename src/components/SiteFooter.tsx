@@ -14,7 +14,7 @@ import {
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-espresso text-linen mt-auto text-center md:text-left">
+    <footer className="bg-espresso text-linen mt-auto">
       <div className="mx-auto max-w-6xl px-6">
 
         {/* Wordmark band */}
@@ -58,7 +58,7 @@ export default function SiteFooter() {
             <p className="mb-5 font-mono text-eyebrow text-terracotta-light">
               Hours
             </p>
-            <dl className="mx-auto max-w-xs text-left font-mono text-body md:mx-0 md:max-w-none">
+            <dl className="font-mono text-body">
               {hours.schedule.map((d) => (
                 <div key={d.day} className="flex justify-between border-b border-linen/15 py-2.5 last:border-b-0">
                   <dt className="text-linen/80">{d.day}</dt>
@@ -80,7 +80,7 @@ export default function SiteFooter() {
             <p className="mb-5 font-mono text-eyebrow text-terracotta-light">
               Explore
             </p>
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 font-mono text-body md:block md:space-y-3">
+            <ul className="grid grid-cols-2 gap-y-3 font-mono text-body md:block md:space-y-3">
               {[
                 { label: 'Menu',       href: '/menu' },
                 { label: 'About',      href: '/about' },
@@ -99,21 +99,21 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom bar - legal */}
-        <div className="flex flex-col items-center gap-4 border-t border-linen/10 py-6 md:items-start lg:flex-row lg:items-center lg:pr-44 2xl:pr-0 lg:justify-between">
-          {/* Phones: copyright, then legal links, then back to top - stacked and centred */}
+        <div className="flex flex-col items-start gap-4 border-t border-linen/10 py-6 lg:flex-row lg:items-center lg:pr-44 2xl:pr-0 lg:justify-between">
+          {/* Phones: copyright, then legal links, then back to top - stacked */}
           <div className="contents">
             <span className="font-mono text-eyebrow text-linen/80">
-              &copy; {new Date().getFullYear()} {cafeName}. All rights reserved.
+              &copy; {new Date().getFullYear()} {cafeName}
             </span>
             <a
               href="#main-content"
-              className="order-last py-1 font-mono text-eyebrow text-linen/80 hover:text-linen transition-colors duration-150 lg:border-l lg:border-linen/20 lg:pl-6"
+              className="order-last whitespace-nowrap py-1 font-mono text-eyebrow text-linen/80 hover:text-linen transition-colors duration-150 lg:border-l lg:border-linen/20 lg:pl-6"
             >
               Back to top
             </a>
           </div>
           {/* Row 2 on mobile: legal links */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {[
               { label: 'Privacy Policy',    href: '/privacy' },
               { label: 'Terms of Use',      href: '/terms' },

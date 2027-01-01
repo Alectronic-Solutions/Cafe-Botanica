@@ -58,4 +58,8 @@ The `frontend-design` skill warns that "cream background + high-contrast serif +
 
 ## Place and lines (Alec, 2027-01-01)
 - The cafe is on a made-up street in downtown Lodi, California, and its farm is in Acampo. Demos use made-up places or California, no other states for now.
+- Scroll bar (Alec, 2027-01-01): dark thumb on linen at the right, and a terracotta line under the menu bar that fills as you read.
+  CSS only, in the "scroll bar" block at the end of `globals.css`.
+- Everything lines up on the left on phones too. Only the full-screen phone menu is centred.
+- Form boxes use `.field` in `globals.css`.
 - Divider lines fade like a pen running dry (`--dry` and friends at the end of `globals.css`). This softens the raw 1px rule in section 3. Buttons and form fields keep a full border.

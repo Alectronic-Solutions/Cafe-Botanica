@@ -16,9 +16,9 @@ export default function ContactForm() {
   }, [submitted])
 
   const inputClass =
-    "w-full bg-transparent border-b border-espresso py-3 font-mono text-body text-espresso focus:border-terracotta transition-colors duration-150"
+    "field w-full px-4 py-3 font-mono text-body text-espresso"
   const labelClass =
-    "block font-mono text-caption text-espresso/80 mb-1 mt-7 first:mt-0"
+    "block font-mono text-caption text-espresso/80 mb-2 mt-6 first:mt-0"
 
   return (
     <>
@@ -49,10 +49,10 @@ export default function ContactForm() {
           name="message"
           required
           rows={5}
-          className={`${inputClass} resize-none`}
+          className={`${inputClass} resize-y`}
         />
 
-        <div className="mt-10">
+        <div className="mt-8">
           <button
             type="submit"
             className="w-full bg-espresso text-linen font-mono text-body-sm py-4 hover:bg-terracotta transition-colors duration-200"
