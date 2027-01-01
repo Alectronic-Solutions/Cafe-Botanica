@@ -607,7 +607,7 @@ body:has(.till) {
   display: block;
   width: 100%;
   padding: 0.85rem 0;
-  border-top: 1px dashed rgb(44 42 41 / 0.45);
+  border-top: 1px dashed rgb(44 42 41 / 0.26);
   text-align: left;
   cursor: pointer;
 }
@@ -836,4 +836,28 @@ body:has(.till) {
 /* On the espresso footer the terracotta ring has poor contrast - use linen. */
 footer :focus-visible {
   outline-color: var(--color-linen);
+}
+
+/* Soft rules, like a pen running dry. Phones center their text, so the line fades at both ends there;
+   from tablets up it starts at the left and fades out. Boxes lose their lower edge. */
+:root {
+  --dry: linear-gradient(90deg, transparent, rgb(44 42 41 / 0.5) 22%, rgb(44 42 41 / 0.5) 78%, transparent);
+  --dry-light: linear-gradient(90deg, transparent, rgb(44 42 41 / 0.2) 22%, rgb(44 42 41 / 0.2) 78%, transparent);
+  --dry-linen: linear-gradient(90deg, transparent, rgb(247 244 238 / 0.22) 22%, rgb(247 244 238 / 0.22) 78%, transparent);
+}
+@media (width >= 48rem) {
+  :root {
+    --dry: linear-gradient(90deg, rgb(44 42 41 / 0.7), rgb(44 42 41 / 0.28) 55%, transparent);
+    --dry-light: linear-gradient(90deg, rgb(44 42 41 / 0.26), rgb(44 42 41 / 0.14) 60%, transparent);
+    --dry-linen: linear-gradient(90deg, rgb(247 244 238 / 0.3), rgb(247 244 238 / 0.12) 60%, transparent);
+  }
+}
+:is(.border-t, .border-b).border-espresso:not(a, button, input, select, textarea) { border-image: var(--dry) 1; }
+:is(.border-t, .border-b):is([class*="border-espresso/"], [class*="border-[rgba(44"]):not(a, button, input, select, textarea) { border-image: var(--dry-light) 1; }
+:is(.border-t, .border-b)[class*="border-linen/"]:not(a, button) { border-image: var(--dry-linen) 1; }
+.hero { border-image: var(--dry-light) 1; }
+:is(aside, div, p).border.border-espresso { border-image: linear-gradient(rgb(44 42 41 / 0.6), rgb(44 42 41 / 0.08)) 1; }
+.drift { border-color: transparent; border-width: 0; }
+@media (forced-colors: active) {
+  :is(.border-t, .border-b, .border, .hero) { border-image: none; }
 }

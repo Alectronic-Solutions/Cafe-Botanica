@@ -45,21 +45,21 @@ export const metadata: Metadata = {
     template: "%s: Cafe Botanica",
   },
   description:
-    "An espresso bar and bakery on Greenhouse Row, Atlanta. Pouring since 1974.",
+    "An espresso bar and bakery on Greenhouse Row in Lodi, California. Pouring since 1974.",
   openGraph: {
     type: "website",
     url: siteUrl,
     siteName: cafeName,
     title: "Cafe Botanica: Greenhouse Row",
     description:
-      "An espresso bar and bakery on Greenhouse Row, Atlanta. Pouring since 1974.",
+      "An espresso bar and bakery on Greenhouse Row in Lodi, California. Pouring since 1974.",
     images: [{ url: ogImage, width: 1200, height: 630, alt: cafeName }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Cafe Botanica: Greenhouse Row",
     description:
-      "An espresso bar and bakery on Greenhouse Row, Atlanta. Pouring since 1974.",
+      "An espresso bar and bakery on Greenhouse Row in Lodi, California. Pouring since 1974.",
     images: [ogImage],
   },
 };

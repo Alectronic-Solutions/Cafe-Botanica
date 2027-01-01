@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/contact` },
   title: "Contact",
   description:
-    "Get in touch with Cafe Botanica. 118 Greenhouse Row, Old Fourth Ward, Atlanta.",
+    "Get in touch with Cafe Botanica. 118 Greenhouse Row, Downtown Lodi, California.",
 };
 
 export default function ContactPage() {
@@ -28,7 +28,7 @@ export default function ContactPage() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="label-bar border-b border-espresso py-4 font-mono text-caption">
           <span>Contact</span>
-          <span>Atlanta, GA</span>
+          <span>Lodi, CA</span>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export default function ContactPage() {
                   href={`tel:${cafePhone}`}
                   className="block mt-2 font-mono text-body text-espresso/85 hover:text-terracotta-deep transition-colors duration-150"
                 >
-                  (404) 555-0174
+                  (209) 555-0174
                 </a>
               </div>
 
@@ -97,7 +97,7 @@ export default function ContactPage() {
                   href="mailto:hello@cafebotanica.example"
                   className="font-mono text-body [overflow-wrap:anywhere] text-espresso/85 hover:text-terracotta-deep transition-colors duration-150"
                 >
-                  hello@cafebotanica.example
+                  hello@<wbr />cafebotanica.example
                 </a>
               </div>
             </div>

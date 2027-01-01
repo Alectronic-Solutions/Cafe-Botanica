@@ -43,7 +43,7 @@ export default function SiteFooter() {
               href={`tel:${cafePhone}`}
               className="mt-2 block font-mono text-body text-linen/80 hover:text-terracotta-light transition-colors duration-150"
             >
-              (404) 555-0174
+              (209) 555-0174
             </a>
             <a
               href="mailto:hello@cafebotanica.example"

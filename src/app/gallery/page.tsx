@@ -18,7 +18,7 @@ const frames: FilmFrame[] = [
   { src: "/photos/gallery-pie.jpg", alt: "Apple crumble pie on a dark table with one slice gone", caption: "Apple crumble pie, 6:45 am", span: 4, width: 900, height: 600 },
   { src: "/photos/gallery-rush.jpg", alt: "Two baristas working behind a long steel counter", caption: "Morning rush, Thursday", span: 8, width: 900, height: 537 },
   { src: "/photos/gallery-closing.jpg", alt: "Low sun across empty tables and a checkered floor", caption: "Closing time, Saturday", span: 6, width: 790, height: 600 },
-  { src: "/photos/gallery-farm.jpg", alt: "Rows of lettuce under a curved farm roof", caption: "The farm in Decatur, October", span: 6, width: 900, height: 600 },
+  { src: "/photos/gallery-farm.jpg", alt: "Rows of lettuce under a curved farm roof", caption: "The farm in Acampo, October", span: 6, width: 900, height: 600 },
 ];
 
 export default function GalleryPage() {
@@ -44,7 +44,7 @@ export default function GalleryPage() {
             </div>
             <div className="md:col-span-4 md:col-start-9 flex items-end justify-center pt-8 md:justify-start md:pt-0">
               <p className="max-w-[260px] font-mono text-body leading-[1.8] text-espresso/80">
-                Eight photographs from Greenhouse Row, and one from the farm in Decatur. The room does not change quickly. Neither do we.
+                Eight photographs from Greenhouse Row, and one from the farm in Acampo. The room does not change quickly. Neither do we.
               </p>
             </div>
           </div>

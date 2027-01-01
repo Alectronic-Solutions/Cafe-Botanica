@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const STORY = [
   {
     label: "Sourcing",
-    body: "The coffee comes from three farms we have bought from for more than a decade. Ethiopia, Guatemala, Colombia. We visit once a year. The bread flour is stone-milled sixty miles north. The produce arrives twice a week from a farm in Decatur that has been supplying us since 1991.",
+    body: "The coffee comes from three farms we have bought from for more than a decade. Ethiopia, Guatemala, Colombia. We visit once a year. The bread flour is stone-milled sixty miles north. The produce arrives twice a week from a farm in Acampo that has been supplying us since 1991.",
   },
   {
     label: "The greenhouse",

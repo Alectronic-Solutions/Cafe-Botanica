@@ -113,7 +113,7 @@ export default function NavMobileToggle() {
             <p className="text-balance">{cafeAddress}</p>
             <p className="mt-2">
               <a href={`tel:${cafePhone}`} className="underline-offset-4 hover:underline">
-                (404) 555-0174
+                (209) 555-0174
               </a>
               {status && <span>. {status.label}</span>}
             </p>

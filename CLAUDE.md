@@ -54,3 +54,7 @@ The `frontend-design` skill warns that "cream background + high-contrast serif +
 - Alec asked on 2026-12-31 for things to come into view on scroll. Here photographs develop like prints (`Photo`, `WidePhoto`), and the long quotes ink in word by word (`Inked`). They use blur, colour and clipping, never opacity, and everything is finished with reduced motion.
 - The gallery has a "Show the negatives" button (`FilmGallery.tsx`).
 - `long-table*` is Pexels 4992827 and `front-door*` is Pexels 32559186.
+
+## Place and lines (Alec, 2027-01-01)
+- The cafe is on a made-up street in downtown Lodi, California, and its farm is in Acampo. Demos use made-up places or California, no other states for now.
+- Divider lines fade like a pen running dry (`--dry` and friends at the end of `globals.css`). This softens the raw 1px rule in section 3. Buttons and form fields keep a full border.

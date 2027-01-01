@@ -1,12 +1,12 @@
 import type { Gathering, MenuCategory, OperatingHours } from "@/types";
 
 export const cafeName = "Cafe Botanica";
-export const cafeAddress = "118 Greenhouse Row, Old Fourth Ward";
-export const cafeCity = "Atlanta";
-export const cafeRegion = "GA";
-export const cafePostal = "30312";
+export const cafeAddress = "118 Greenhouse Row, Downtown";
+export const cafeCity = "Lodi";
+export const cafeRegion = "CA";
+export const cafePostal = "95240";
 export const cafeCountry = "US";
-export const cafePhone = "+14045550174";
+export const cafePhone = "+12095550174";
 export const established = 1974;
 
 // Single source of truth for the deployed URL. The site is a static export
@@ -19,8 +19,8 @@ export const siteUrl = `${siteOrigin}${sitePath}`;
 // Back-compat alias - the canonical public address of the cafe's site.
 export const cafeUrl = siteUrl;
 
-// The cafe keeps Atlanta time, whatever clock the visitor's phone is on.
-export const cafeTimeZone = "America/New_York";
+// The cafe keeps Lodi time, whatever clock the visitor's phone is on.
+export const cafeTimeZone = "America/Los_Angeles";
 
 export const navLinks = [
   { label: "Home", href: "/" },
