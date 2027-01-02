@@ -4,17 +4,17 @@
    Inline styles on purpose, so it renders the same whatever the site's theme. */
 export default function DemoNotice() {
   return (
-    <div
-      role="note"
+    <aside
       aria-label="Demo site notice"
       style={{
-        background: "#0b1626",
-        color: "#f5f1e6",
+        background: "#2c2a29",
+        color: "#f7f4ee",
         fontSize: "13px",
         lineHeight: 1.5,
         padding: "10px 16px",
+        borderTop: "1px solid rgba(247,244,238,.25)",
         textAlign: "center",
-        fontFamily: "system-ui, sans-serif",
+        fontFamily: "var(--font-mono), monospace",
       }}
     >
       Fictional business. This is a concept website built by{" "}
@@ -25,6 +25,6 @@ export default function DemoNotice() {
         Alectronic Solutions
       </a>
       , not a real company.
-    </div>
+    </aside>
   );
 }

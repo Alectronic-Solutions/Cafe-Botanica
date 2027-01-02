@@ -1,12 +1,12 @@
 import type { Gathering, MenuCategory, OperatingHours } from "@/types";
 
 export const cafeName = "Cafe Botanica";
-export const cafeAddress = "118 Greenhouse Row, Old Fourth Ward";
-export const cafeCity = "Atlanta";
-export const cafeRegion = "GA";
-export const cafePostal = "30307";
+export const cafeAddress = "118 Greenhouse Row, Downtown";
+export const cafeCity = "Lodi";
+export const cafeRegion = "CA";
+export const cafePostal = "95240";
 export const cafeCountry = "US";
-export const cafePhone = "+14045550174";
+export const cafePhone = "+12095550174";
 export const established = 1974;
 
 // Single source of truth for the deployed URL. The site is a static export
@@ -14,13 +14,13 @@ export const established = 1974;
 // origin and the basePath are kept separate: `siteOrigin` for metadataBase,
 // `siteUrl` (origin + basePath) for anything that must be a full public URL.
 export const siteOrigin = "https://alectronic-solutions.github.io";
-export const sitePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/Cafe-Botanica";
+export const sitePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const siteUrl = `${siteOrigin}${sitePath}`;
 // Back-compat alias - the canonical public address of the cafe's site.
 export const cafeUrl = siteUrl;
 
-// The cafe keeps Atlanta time, whatever clock the visitor's phone is on.
-export const cafeTimeZone = "America/New_York";
+// The cafe keeps Lodi time, whatever clock the visitor's phone is on.
+export const cafeTimeZone = "America/Los_Angeles";
 
 export const navLinks = [
   { label: "Home", href: "/" },
@@ -45,6 +45,7 @@ export const menu: MenuCategory[] = [
       {
         name: "Linen Latte",
         description: "Espresso and steamed milk, no flavoring, dusted with nutmeg.",
+        contains: "milk",
         price: 6,
         tag: "house favorite",
         isAvailable: true,
@@ -52,12 +53,14 @@ export const menu: MenuCategory[] = [
       {
         name: "Soft Scramble",
         description: "Three eggs, cultured butter, chives, sourdough toast.",
+        contains: "egg, milk, wheat",
         price: 11,
         isAvailable: true,
       },
       {
         name: "Steel-Cut Oats",
         description: "Slow oats, stewed apple, toasted walnut, a little cream.",
+        contains: "walnut, milk",
         price: 8,
         isAvailable: true,
       },
@@ -70,18 +73,21 @@ export const menu: MenuCategory[] = [
       {
         name: "Garden Tartine",
         description: "Whipped ricotta, shaved radish, herbs, olive oil on rye.",
+        contains: "milk, rye, wheat",
         price: 13,
         isAvailable: true,
       },
       {
         name: "Lentil Bowl",
         description: "Braised lentils, roasted carrot, yogurt, charred lemon.",
+        contains: "milk",
         price: 14,
         isAvailable: true,
       },
       {
         name: "Pressed Ham",
         description: "Country ham, gruyere, grain mustard, pickled onion.",
+        contains: "pork, milk, mustard, wheat",
         price: 13,
         isAvailable: true,
       },
@@ -100,25 +106,29 @@ export const menu: MenuCategory[] = [
       {
         name: "Cardamom Bun",
         description: "Laminated dough, ground cardamom, pearl sugar.",
+        contains: "wheat, milk, egg",
         price: 5,
         tag: "sells out early",
         isAvailable: true,
       },
       {
-        name: "Olive Oil Cake",
-        description: "Citrus zest, almond flour, a thin sugar crust.",
+        name: "Apple Crumble Pie",
+        description: "Tart apples, oat and brown sugar crumble, by the slice.",
+        contains: "wheat, milk",
         price: 6,
         isAvailable: true,
       },
       {
         name: "Seeded Loaf",
         description: "Whole grain, long ferment, sunflower and flax. Whole or half.",
+        contains: "wheat, seeds",
         price: 9,
         isAvailable: true,
       },
       {
         name: "Dark Cookie",
         description: "Rye flour, bittersweet chocolate, flaked salt.",
+        contains: "rye, milk, egg",
         price: 4,
         isAvailable: true,
       },
@@ -156,29 +166,44 @@ export const menu: MenuCategory[] = [
   },
 ];
 
-export const gatherings: Gathering[] = [
+/** One gathering a month on the third Thursday, in this order, all year round. */
+const evenings: Omit<Gathering, "date">[] = [
+  {
+    title: "Cordial Workshop",
+    time: "18:30",
+    seats: 10,
+    price: 38,
+    detail: "Build a flower cordial at the counter and take a bottle home.",
+  },
   {
     title: "Single-Origin Tasting",
-    date: "2026-10-15",
     time: "18:30",
     seats: 12,
+    price: 24,
     detail: "Four roasts from one Ethiopian farm, poured side by side.",
   },
   {
     title: "Bread & Butter Supper",
-    date: "2026-10-29",
     time: "19:00",
     seats: 16,
+    price: 45,
     detail: "A long table, three loaves, cultured butter, and soup.",
   },
-  {
-    title: "Cordial Workshop",
-    date: "2026-11-12",
-    time: "17:00",
-    seats: 10,
-    detail: "Build a flower cordial at the counter and take a bottle home.",
-  },
 ];
+
+/** The next `count` evenings, counted from the day the site is built. */
+export function nextGatherings(from: Date, count = 3): Gathering[] {
+  const today = from.toISOString().slice(0, 10);
+  const out: Gathering[] = [];
+  for (let n = 0; out.length < count; n++) {
+    const first = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + n, 1));
+    const thirdThursday = 1 + ((4 - first.getUTCDay() + 7) % 7) + 14;
+    first.setUTCDate(thirdThursday);
+    const date = first.toISOString().slice(0, 10);
+    if (date > today) out.push({ ...evenings[first.getUTCMonth() % 3], date });
+  }
+  return out;
+}
 
 export const hours: OperatingHours = {
   schedule: [
@@ -192,3 +217,15 @@ export const hours: OperatingHours = {
   ],
   note: "Kitchen closes thirty minutes before the room does.",
 };
+
+/** The things people ring up to ask. */
+export const visit = [
+  { q: "Parking", a: "Free on Greenhouse Row until 9 am, metered after. There is a bike rack by the door." },
+  { q: "Getting in", a: "One level entrance, no step. The restroom has grab rails and room to turn a wheelchair." },
+  { q: "Laptops and dogs", a: "Laptops are fine until eleven. Dogs are fine on the bench outside." },
+  { q: "Whole loaves and pies", a: "Ring by noon and we hold one for the next morning." },
+  { q: "Paying", a: "Card, phone, or cash." },
+] as const;
+
+export const allergyNote =
+  "We bake and cook with wheat, milk, eggs, and nuts in one small kitchen, so we can't promise any plate is free of them. Tell the counter about an allergy before you order.";

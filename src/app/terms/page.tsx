@@ -1,62 +1,55 @@
 import type { Metadata } from "next";
-import { cafeName } from "@/data/botanica";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/terms` },
   title: "Terms of Use",
-  description: "Terms of use for Cafe Botanica.",
+  description: "Terms of use for this sample cafe website.",
 };
+
+const sections = [
+  {
+    heading: "A sample site",
+    text: [
+      "Cafe Botanica does not exist. The address, phone number, menu, prices, hours, people and gatherings are invented. Please do not travel to it or plan around it.",
+    ],
+  },
+  {
+    heading: "Nothing is for sale",
+    text: [
+      "The site takes no orders, payments or reservations. The receipt on the home page only adds up numbers.",
+    ],
+  },
+  {
+    heading: "The chat",
+    text: [
+      "The chat is an AI that answers from the pages of this site. It can be wrong.",
+    ],
+  },
+  {
+    heading: "Photographs and text",
+    text: [
+      "Photographs belong to the people who took them. Alectronic Solutions made the design and the text.",
+    ],
+  },
+];
 
 export default function TermsPage() {
   return (
     <div className="mx-auto max-w-3xl px-6">
-      <div className="label-bar border-b border-espresso py-4 font-mono text-eyebrow uppercase tracking-[0.18em]">
-        <h1 className="font-mono text-eyebrow uppercase tracking-[0.18em]">Terms of Use</h1>
-        <span className="text-espresso/70">Last updated June 2026</span>
+      <div className="border-b border-espresso pb-8 pt-14 md:pt-20">
+        <h1 className="font-display text-[clamp(2.75rem,9vw,5.5rem)] font-light leading-[0.95] tracking-[-0.02em]">Terms of Use</h1>
+        <p className="mt-5 font-mono text-body-sm text-espresso/80">Last updated January 2027</p>
       </div>
 
-      <div className="py-16 space-y-10 font-mono text-body-sm leading-[1.9] text-espresso/80">
-        <section>
-          <h2 className="font-mono text-eyebrow uppercase tracking-[0.16em] text-terracotta mb-4">Use of this site</h2>
-          <p>
-            This website is operated by {cafeName}. By using it, you agree to
-            these terms. The content is for informational purposes only. Menu
-            items, prices, and hours are subject to change without notice.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-mono text-eyebrow uppercase tracking-[0.16em] text-terracotta mb-4">Intellectual property</h2>
-          <p>
-            All photographs, copy, and design on this site are owned by{" "}
-            {cafeName} or licensed for our use. Do not reproduce them without
-            written permission.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-mono text-eyebrow uppercase tracking-[0.16em] text-terracotta mb-4">Limitation of liability</h2>
-          <p>
-            We make no warranties about the accuracy of information on this
-            site. {cafeName} is not liable for any damages arising from its
-            use.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-mono text-eyebrow uppercase tracking-[0.16em] text-terracotta mb-4">Governing law</h2>
-          <p>
-            These terms are governed by the laws of the State of Georgia,
-            United States, without regard to conflict-of-law provisions.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-mono text-eyebrow uppercase tracking-[0.16em] text-terracotta mb-4">Contact</h2>
-          <p>
-            Questions: hello@cafebotanica.com
-          </p>
-        </section>
+      <div className="space-y-10 py-12 font-mono text-body leading-[1.9] text-espresso/80">
+        {sections.map((section) => (
+          <section key={section.heading}>
+            <h2 className="mb-3 font-display text-[1.75rem] font-light leading-tight text-espresso">{section.heading}</h2>
+            {section.text.map((line) => (
+              <p key={line} className="mt-4 first-of-type:mt-0">{line}</p>
+            ))}
+          </section>
+        ))}
       </div>
     </div>
   );

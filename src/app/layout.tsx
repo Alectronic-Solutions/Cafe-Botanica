@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Space_Mono } from "next/font/google";
 import "./globals.css";
+import "./sample-bar.css";
+import SampleBar from "@/components/SampleBar";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import { cafeName, siteOrigin, siteUrl } from "@/data/botanica";
 import DemoNotice from "./DemoNotice";
+import CafeChat from "@/components/chat/CafeChat";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -42,21 +45,21 @@ export const metadata: Metadata = {
     template: "%s: Cafe Botanica",
   },
   description:
-    "An espresso bar and bakery on Greenhouse Row, Atlanta. Pouring since 1974.",
+    "An espresso bar and bakery on Greenhouse Row in Lodi, California. Pouring since 1974.",
   openGraph: {
     type: "website",
     url: siteUrl,
     siteName: cafeName,
     title: "Cafe Botanica: Greenhouse Row",
     description:
-      "An espresso bar and bakery on Greenhouse Row, Atlanta. Pouring since 1974.",
+      "An espresso bar and bakery on Greenhouse Row in Lodi, California. Pouring since 1974.",
     images: [{ url: ogImage, width: 1200, height: 630, alt: cafeName }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Cafe Botanica: Greenhouse Row",
     description:
-      "An espresso bar and bakery on Greenhouse Row, Atlanta. Pouring since 1974.",
+      "An espresso bar and bakery on Greenhouse Row in Lodi, California. Pouring since 1974.",
     images: [ogImage],
   },
 };
@@ -73,28 +76,28 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Mark the document as JS-enabled before paint so the scroll-reveal
-            styles only hide content when they can actually reveal it again.
-            Without JS (or before hydration) content stays visible. */}
+        {/* Puts back the visitor's "Pause motion" choice before anything paints. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html: "try{localStorage.getItem('botanica-still')==='1'&&document.documentElement.classList.add('still')}catch{}",
           }}
         />
       </head>
       <body className="min-h-full flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-1000 focus:bg-espresso focus:px-4 focus:py-2 focus:font-mono focus:text-eyebrow focus:uppercase focus:tracking-[0.16em] focus:text-linen"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-1000 focus:bg-espresso focus:px-4 focus:py-2 focus:font-mono focus:text-eyebrow focus:text-linen"
         >
           Skip to content
         </a>
+        <SampleBar />
         <SiteNav />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         <SiteFooter />
         <DemoNotice />
+        <CafeChat />
       </body>
     </html>
   );

@@ -14,6 +14,12 @@ export default function NavMobileToggle() {
   const open = openOn === pathname
   const status = useOpenStatus()
   const buttonRef = useRef<HTMLButtonElement>(null)
+  // The sheet starts where the header ends, which is lower while the sample bar shows.
+  const [top, setTop] = useState<number | null>(null)
+  const toggle = () => {
+    setTop(buttonRef.current?.closest('nav')?.getBoundingClientRect().bottom ?? null)
+    setOpenOn(open ? null : pathname)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -42,7 +48,7 @@ export default function NavMobileToggle() {
     <div className="md:hidden">
       <button
         ref={buttonRef}
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={toggle}
         className="text-espresso w-11 h-11 flex items-center justify-center -mr-2.5"
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
@@ -69,6 +75,7 @@ export default function NavMobileToggle() {
       {open && (
         <div
           id="mobile-menu"
+          style={top === null ? undefined : { top }}
           className="menu-sheet fixed inset-x-0 top-(--nav-h) bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-linen"
         >
           <ul className="flex flex-1 flex-col justify-center px-6 py-8">
@@ -86,18 +93,13 @@ export default function NavMobileToggle() {
                     aria-current={current ? 'page' : undefined}
                     className="flex items-baseline justify-center gap-4 py-3.5 text-espresso"
                   >
-                    <span className="w-6 text-right font-mono text-eyebrow tabular-nums text-espresso/50">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
                     <span
                       className={`font-display text-[clamp(2rem,9vw,2.75rem)] leading-none tracking-[-0.015em] ${
-                        current ? 'italic text-terracotta' : 'font-light'
+                        current ? 'italic text-terracotta-deep' : 'font-light'
                       }`}
                     >
                       {label}
                     </span>
-                    {/* Mirror of the index so the word sits on the true centre line. */}
-                    <span aria-hidden className="w-6" />
                   </Link>
                 </li>
               )
@@ -105,15 +107,15 @@ export default function NavMobileToggle() {
           </ul>
 
           <div
-            className="menu-sheet-item border-t border-espresso px-6 py-5 text-center font-mono text-eyebrow uppercase tracking-[0.16em] text-espresso/75"
+            className="menu-sheet-item border-t border-espresso px-6 py-5 text-center font-mono text-eyebrow text-espresso/80"
             style={{ animationDelay: '360ms' }}
           >
             <p className="text-balance">{cafeAddress}</p>
             <p className="mt-2">
               <a href={`tel:${cafePhone}`} className="underline-offset-4 hover:underline">
-                (404) 555-0174
+                (209) 555-0174
               </a>
-              {status && <span> · {status.label}</span>}
+              {status && <span>. {status.label}</span>}
             </p>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import RevealOnScroll from "@/components/RevealOnScroll";
+import Leaves from "@/components/Leaves";
+import Inked from "@/components/Inked";
 import Photo from "@/components/Photo";
+import WidePhoto from "@/components/WidePhoto";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/about` },
@@ -9,27 +11,35 @@ export const metadata: Metadata = {
     "Cafe Botanica has been an espresso bar and bakery on Greenhouse Row since 1974. The story behind the space, the sourcing, and the room.",
 };
 
+const STORY = [
+  {
+    label: "Sourcing",
+    body: "The coffee comes from three farms we have bought from for more than a decade. Ethiopia, Guatemala, Colombia. We visit once a year. The bread flour is stone-milled sixty miles north. The produce arrives twice a week from a farm in Acampo that has been supplying us since 1991.",
+  },
+  {
+    label: "The greenhouse",
+    body: "The glass structure at the back of the building predates us by thirty years. We use it to grow the herbs and flowers that go into the Botanicals section of the menu. Nettle, chamomile, mint, lemon verbena. In winter, paperwhites and forced bulbs.",
+  },
+  {
+    label: "The room",
+    body: "Fourteen tables. A long counter with six stools. People come here to think, read, or talk quietly. We have never put in speakers. We do not plan to.",
+  },
+];
+
 export default function About() {
   return (
-    <div>
-      {/* Label bar */}
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="label-bar border-b border-espresso py-4 font-mono text-caption uppercase tracking-[0.18em]">
-          <span>The Story</span>
-          <span>Est. 1974</span>
-        </div>
-      </div>
-
+    <div className="relative isolate overflow-clip">
+      <Leaves side="right" />
       {/* Founding - asymmetric 7/5 grid */}
-      <RevealOnScroll>
+      <div>
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-1 gap-y-12 py-14 md:grid-cols-12 md:gap-x-10 md:py-32">
-            <div className="col-span-1 text-center md:col-span-7 md:text-left">
+            <div className="col-span-1 md:col-span-7">
               <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-light leading-[0.95] tracking-[-0.02em]">
                 A place that does<br />
                 not hurry.
               </h1>
-              <div className="mx-auto mt-10 max-w-[480px] space-y-5 font-mono text-body leading-[1.85] text-espresso/85 md:mx-0">
+              <div className="mt-10 max-w-[480px] space-y-5 font-mono text-body leading-[1.85] text-espresso/85">
                 <p>
                   Margaret Hollis opened the doors on Greenhouse Row in the autumn of 1974.
                   The neighborhood was quiet then. A few artists, a print shop, the
@@ -37,9 +47,9 @@ export default function About() {
                   La Pavoni and sold bread she baked in a rented kitchen before dawn.
                 </p>
                 <p>
-                  The space has changed hands twice since then, each time to someone who
-                  understood what it was trying to be. Not a concept. Not a brand. A room
-                  where the morning moves slowly and the coffee is worth paying attention to.
+                  The cafe has changed hands twice since then. Both buyers were regulars
+                  first. They kept the counter, the hours and the cardamom bun, and added
+                  the evening suppers.
                 </p>
                 <p>
                   We grow herbs and a few flowers in the greenhouse attached to the rear
@@ -51,73 +61,50 @@ export default function About() {
 
             {/* Photograph */}
             <div className="col-span-1 md:col-span-5">
-              <div className="mx-auto max-w-sm overflow-hidden border border-espresso md:max-w-none" style={{ aspectRatio: "3/4" }}>
+              <div className="drift aspect-3/4">
                 <Photo
-                  src="/photos/about-interior.jpg"
-                  alt="118 Greenhouse Row interior, 1974"
+                  src="/photos/gallery-back-window.jpg"
+                  alt="Two pendant lamps over a wooden table beside a tall window"
                   width={900}
-                  height={675}
+                  height={1350}
                   sizes="(max-width: 768px) 100vw, 42vw"
-                  className="h-full w-full object-cover"
-                  style={{ filter: "sepia(20%) contrast(105%) saturate(110%)" }}
                 />
               </div>
-              <p className="mt-3 text-center font-mono text-eyebrow uppercase tracking-[0.16em] text-espresso/60 md:text-left">
-                118 Greenhouse Row · 1974
+              <p className="mt-3 font-mono text-eyebrow text-espresso/80">
+                118 Greenhouse Row
               </p>
             </div>
           </div>
         </div>
-      </RevealOnScroll>
+      </div>
 
-      {/* Three pillars */}
-      <RevealOnScroll>
-        <div className="border-t border-espresso">
-          <div className="mx-auto max-w-6xl px-6">
-            <RevealOnScroll stagger>
-              <div className="grid grid-cols-1 gap-0 md:grid-cols-3">
-                {[
-                  {
-                    label: "Sourcing",
-                    body: "The coffee comes from three farms we have bought from for more than a decade. Ethiopia, Guatemala, Colombia. We visit once a year. The bread flour is stone-milled sixty miles north. The produce arrives twice a week from a farm in Decatur that has been supplying us since 1991.",
-                  },
-                  {
-                    label: "The Greenhouse",
-                    body: "The glass structure at the back of the building predates us by thirty years. We use it to grow the herbs and flowers that go into the Botanicals section of the menu. Nettle, chamomile, mint, lemon verbena. In winter, paperwhites and forced bulbs. Nothing is wasted.",
-                  },
-                  {
-                    label: "The Room",
-                    body: "Fourteen tables. A long counter with six stools. No music after nine in the morning. The room is designed for people who want to sit and think, read, or talk quietly. We have never installed speakers. We do not intend to.",
-                  },
-                ].map(({ label, body }) => (
-                  <div key={label} className="border-t border-espresso pt-8 pb-10 text-center first:border-t-0 md:border-l md:border-t-0 md:px-8 md:text-left first:md:border-l-0 first:md:pl-0 last:md:pr-0">
-                    <h2 className="font-mono text-caption uppercase tracking-[0.14em] text-terracotta mb-4">
-                      {label}
-                    </h2>
-                    <p className="mx-auto max-w-[480px] font-mono text-body leading-[1.85] text-espresso/85">
-                      {body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </RevealOnScroll>
-          </div>
-        </div>
-      </RevealOnScroll>
+      {/* The lean-to at the back, then the rest of the story */}
+      <WidePhoto
+        src="/photos/greenhouse.jpg"
+        alt="A lean-to greenhouse against a brick wall, full of clay pots, with an arch open to the garden"
+        width={1800}
+        height={1192}
+        caption="The greenhouse, June"
+        tall
+      />
 
-      {/* Pull quote */}
-      <RevealOnScroll>
-        <div className="border-t border-b border-espresso my-0">
-          <div className="mx-auto max-w-6xl px-6 py-16 text-center md:py-28 md:text-left">
-            <blockquote className="font-display text-[clamp(1.8rem,5vw,4rem)] font-light leading-[1.1] tracking-[-0.01em] italic mx-auto max-w-4xl md:mx-0">
-              We are not a third wave coffee concept. We are a place.
-            </blockquote>
-            <p className="mt-6 font-mono text-caption uppercase tracking-[0.18em] text-espresso/60">
-              Margaret Hollis, 1974
-            </p>
+      <dl className="mx-auto max-w-6xl px-6 py-14 md:py-24">
+        {STORY.map(({ label, body }) => (
+          <div key={label} className="grid gap-x-12 gap-y-3 border-t border-espresso py-8 md:grid-cols-12 md:py-12">
+            <dt className="font-display text-h3 font-light leading-none tracking-[-0.02em] md:col-span-5">{label}</dt>
+            <dd className="max-w-[60ch] font-mono text-body leading-[1.85] text-espresso/90 md:col-span-7">{body}</dd>
           </div>
+        ))}
+      </dl>
+
+      <div className="bg-espresso text-linen">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-36">
+          <p className="max-w-4xl font-display text-[clamp(2.4rem,7vw,6rem)] font-light leading-[0.98] tracking-[-0.02em]">
+            <Inked text="Her second-hand machine still pulls the first shot of the day." />
+          </p>
+          <p className="mt-8 font-mono text-body-sm text-linen/80">Behind the counter since 1974</p>
         </div>
-      </RevealOnScroll>
+      </div>
     </div>
   );
 }
