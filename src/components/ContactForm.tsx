@@ -1,56 +1,35 @@
 'use client'
 
-import { useEffect, useRef, useState, FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
+import { checkFields } from '@/lib/fieldErrors'
+import ThankYou from './ThankYou'
+
+const inputClass = 'field w-full px-4 py-3 font-mono text-body text-espresso'
+const labelClass = 'block font-mono text-caption text-espresso/80 mb-2 mt-6'
 
 export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false)
-  const noteRef = useRef<HTMLParagraphElement>(null)
+  const [done, setDone] = useState(false)
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    setSubmitted(true)
+    if (!checkFields(e.currentTarget)) return
+    e.currentTarget.reset()
+    setDone(true)
   }
-
-  useEffect(() => {
-    if (submitted) noteRef.current?.focus()
-  }, [submitted])
-
-  const inputClass =
-    "field w-full px-4 py-3 font-mono text-body text-espresso"
-  const labelClass =
-    "block font-mono text-caption text-espresso/80 mb-2 mt-6 first:mt-0"
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="py-2">
+      <form onSubmit={handleSubmit} noValidate className="py-2">
+        <p className="font-mono text-body">We need all three.</p>
+
         <label className={labelClass} htmlFor="name">Name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          autoComplete="name"
-          className={inputClass}
-        />
+        <input id="name" name="name" type="text" required autoComplete="name" className={inputClass} />
 
         <label className={labelClass} htmlFor="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          className={inputClass}
-        />
+        <input id="email" name="email" type="email" required autoComplete="email" className={inputClass} />
 
         <label className={labelClass} htmlFor="message">Message</label>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={5}
-          className={`${inputClass} resize-y`}
-        />
+        <textarea id="message" name="message" required rows={5} className={`${inputClass} resize-y`} />
 
         <div className="mt-8">
           <button
@@ -61,13 +40,7 @@ export default function ContactForm() {
           </button>
         </div>
       </form>
-
-      {submitted && (
-        <p ref={noteRef} tabIndex={-1} className="mt-6 border border-espresso p-5 font-mono text-body leading-[1.8]">
-          Nothing was sent. This is a sample cafe, so the form is not connected to anyone. On a real
-          site your note would reach the owner&apos;s inbox.
-        </p>
-      )}
+      <ThankYou open={done} onClose={() => setDone(false)} />
     </>
   )
 }

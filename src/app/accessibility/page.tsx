@@ -6,30 +6,37 @@ export const metadata: Metadata = {
   description: "How this sample cafe website works for people using assistive technology.",
 };
 
-const sections = [
+const sections: { heading: string; text: string[]; email?: string }[] = [
   {
     heading: "What we aim for",
     text: [
-      "We build to the Web Content Accessibility Guidelines 2.1 at Level AA.",
+      "We build to the Web Content Accessibility Guidelines 2.1 at Level AA, the standard the Americans with Disabilities Act rule for public websites uses.",
+    ],
+  },
+  {
+    heading: "What works",
+    text: [
+      "The menu, the receipt, the gallery, the form and the chat all work from a keyboard. Press Tab once and a link offers to skip the menu. An outline shows where you are.",
+      "Headings, lists and labels are real ones, and photographs have descriptions. Text stands out from its background by at least 4.5 to 1, and you can double its size.",
+      "The opening film, the leaves and the steam stop with one button. If your device asks for less motion, they never start.",
     ],
   },
   {
     heading: "What we checked",
     text: [
-      "Automated checks at phone and desktop sizes, and keyboard use of the menu, receipt, form and chat. With reduced motion turned on, the receipt stays flat and the page does not animate.",
+      "Every page, in January 2027, with axe, a tool that looks for accessibility mistakes, at phone and desktop sizes. Then by hand: keyboard only, larger text, a screen 320 pixels wide, high contrast colors and reduced motion.",
     ],
   },
   {
     heading: "What we have not checked",
     text: [
-      "No one has tested the site with a screen reader yet.",
+      "People who use a screen reader, voice control or a magnifier every day have not tried the site yet. They would notice things we miss.",
     ],
   },
   {
     heading: "Tell us",
-    text: [
-      "If something gets in your way, write to Alectronic Solutions through the link at the bottom of this page.",
-    ],
+    text: ["The cafe is made up, so its phone and email reach nobody. If something gets in your way, write to the person who built the site:"],
+    email: "hello@alectronicsolutions.com",
   },
 ];
 
@@ -48,6 +55,11 @@ export default function AccessibilityPage() {
             {section.text.map((line) => (
               <p key={line} className="mt-4 first-of-type:mt-0">{line}</p>
             ))}
+            {section.email ? (
+              <p className="mt-2">
+                <a href={`mailto:${section.email}`} className="inline-block py-1 underline underline-offset-4 hover:text-terracotta">{section.email}</a>
+              </p>
+            ) : null}
           </section>
         ))}
       </div>

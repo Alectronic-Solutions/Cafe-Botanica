@@ -63,3 +63,13 @@ The `frontend-design` skill warns that "cream background + high-contrast serif +
 - Everything lines up on the left on phones too. Only the full-screen phone menu is centred.
 - Form boxes use `.field` in `globals.css`.
 - Divider lines fade like a pen running dry (`--dry` and friends at the end of `globals.css`). This softens the raw 1px rule in section 3. Buttons and form fields keep a full border.
+
+## Forms, chat and security (Alec, 2027-01-01)
+- Every form is for trying out. It checks the answers, then opens one window ("Thank you. If you like this demo, contact Alec."
+  with the text and email links). It also says nothing was sent or saved, because nothing is. `ThankYou.tsx` is the window; the same one is on every demo.
+- The chat opens from a plain "Ask a question" link that sits flat on the bottom edge, and from the same link in the footer
+  (`data-chat-slot`).  No bubble, icon or shadow. The link hides while the footer one is on screen.
+- The build ends with `scripts/secure.mjs`. It writes a security policy into every page (only this site's own scripts run, each named by its
+  hash, and no form can post anywhere) and into `out/_headers`. A new outside address has to be added there or the browser blocks it.
+- Before publishing: `npm audit` shows 0, axe finds nothing on any page, and the keyboard focus is never under the header or the chat link.
+  In Windows high contrast a filled button keeps an edge and a chosen one keeps its own colour (end of `globals.css`).

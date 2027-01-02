@@ -71,11 +71,6 @@ p, li, dd {
   text-wrap: pretty;
 }
 
-/* Anchored sections land below the sticky nav, not under it. */
-[id] {
-  scroll-margin-top: calc(var(--nav-h) + 1rem);
-}
-
 /* Borders read as structural ink rules, not digital lines. */
 .border-espresso {
   border-color: rgba(44, 42, 41, 0.2) !important;
@@ -105,8 +100,14 @@ body::before {
   background-size: 200px 200px;
 }
 
+/* Anchored sections and whatever gets the keyboard focus stay clear of the sticky header and of the chat link at the bottom. */
 html {
-  scroll-behavior: smooth;
+  scroll-padding: calc(var(--nav-h) + 1rem) 0 4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* ─── Keyframes ───────────────────────────────────────────────────── */
@@ -490,16 +491,6 @@ html {
   animation: pulseDot 2.4s ease-in-out infinite;
 }
 
-/* Room for the printer under the chat button on the home page. */
-body:has(.till) {
-  --chat-lift: 5.5rem;
-}
-@media (min-width: 768px) and (max-width: 899px) {
-  body:has(.till) {
-    --chat-lift-wide: 5.5rem;
-  }
-}
-
 /* ─── The till: the menu prints as you scroll (Ticket.tsx) ───────────── */
 
 .till {
@@ -697,6 +688,9 @@ body:has(.till) {
     top: 0;
     height: 100vh;
     margin-bottom: -100vh;
+    /* The lamp is in the middle of the photograph. This puts it in the gap beside the paper, clear of the words. */
+    width: calc(100% + 9rem);
+    margin-left: -9rem;
     background: linear-gradient(rgb(44 42 41 / 0.5), rgb(44 42 41 / 0.5)), url("./till/wall.webp") center bottom / cover;
   }
   .till-columns {
@@ -725,6 +719,10 @@ body:has(.till) {
   }
 }
 @media (min-width: 900px) and (max-width: 1249px) {
+  .till-back {
+    width: max(67rem, 200% - 67rem);
+    margin-left: min(0rem, 67rem - 100%);
+  }
   .till-columns {
     padding-left: 4rem;
   }
@@ -862,7 +860,7 @@ footer :focus-visible {
 .opening-words {
   position: relative;
   width: 100%;
-  padding: 2rem 1.5rem 2.5rem;
+  padding: 2rem 1.5rem 4.25rem;
 }
 .opening-words h1 {
   font-size: clamp(2.9rem, 13.4vw, 5.5rem);
@@ -894,7 +892,7 @@ footer :focus-visible {
     min-height: max(34rem, calc(100svh - var(--nav-h) - 2.25rem));
   }
   .opening-words {
-    padding: 4rem max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem)) 3.25rem;
+    padding: 4rem max(1.5rem, calc((100vw - 72rem) / 2 + 1.5rem)) 4.25rem;
   }
   .opening-words h1 {
     font-size: clamp(3.6rem, 8.6vw, 9.5rem);
@@ -964,3 +962,46 @@ footer :focus-visible {
   }
 }
 /* scroll bar: end */
+
+/* Thank-you window. It opens when a form on this sample site has been filled in (ThankYou). */
+.thanks{--ty-paper:#fff;--ty-ink:#111;--ty-main:#111;--ty-on:#fff;--ty-edge:currentColor;--ty-font:system-ui,sans-serif;--ty-head:system-ui,sans-serif;--ty-weight:700;--ty-radius:0px}
+.thanks{box-sizing:border-box;position:fixed;inset:0;width:min(33rem,calc(100vw - 2rem));max-width:none;height:fit-content;max-height:calc(100dvh - 2rem);margin:auto;padding:0;overflow:auto;border:0;border-top:5px solid var(--ty-edge);border-radius:var(--ty-radius);background:var(--ty-paper);color:var(--ty-ink);font:400 1.0625rem/1.55 var(--ty-font);letter-spacing:normal;text-align:left;text-transform:none}
+.thanks:not([open]){display:none}
+.thanks::backdrop{background:rgb(0 0 0/.62)}
+.thanks-in{padding:clamp(1.25rem,5vw,2.25rem)}
+.thanks-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.thanks h2{margin:0;color:inherit;font:var(--ty-weight) clamp(2.1rem,8vw,3rem)/1.05 var(--ty-head);letter-spacing:-.01em;text-transform:none}
+.thanks h2:focus{outline:none}
+.thanks p{max-width:none;margin:0;color:inherit}
+.thanks .thanks-lead{margin-top:1.1rem;font-size:1.3rem;line-height:1.4}
+.thanks .thanks-note{margin-top:.6rem}
+.thanks-close{flex:none;min-width:44px;min-height:44px;margin:-.35rem -.5rem 0 0;padding:0 .5rem;border:0;background:none;color:inherit;font:600 1rem/1 var(--ty-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.thanks .thanks-acts{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:1.6rem}
+.thanks-acts a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.thanks-acts a.thanks-main{min-height:54px;padding:.5rem 1.35rem;border-radius:var(--ty-radius);background:var(--ty-main);color:var(--ty-on);text-decoration:none}
+.thanks-acts a.thanks-main:hover{text-decoration:underline}
+.thanks-close:hover,.thanks-acts a:hover{text-decoration-thickness:2px}
+.thanks :is(a,button):focus-visible{outline:3px solid var(--ty-ink);outline-offset:3px}
+@media (max-width:480px){.thanks-acts a.thanks-main{align-self:stretch;justify-content:center;padding-inline:.75rem;text-align:center}}
+@media (prefers-reduced-motion:no-preference){.thanks[open]{animation:thanks-in .32s cubic-bezier(.2,.8,.2,1)}@keyframes thanks-in{from{transform:translateY(1.25rem)}}}
+@media (forced-colors:active){.thanks{border:2px solid CanvasText}.thanks-acts a.thanks-main{border:2px solid LinkText}}
+@media print{.thanks{display:none}}
+.thanks{--ty-paper:#F7F4EE;--ty-ink:#2C2A29;--ty-main:#2C2A29;--ty-on:#F7F4EE;--ty-edge:#B5562F;--ty-font:var(--font-mono),monospace;--ty-head:var(--font-display),Georgia,serif;--ty-weight:400;--ty-radius:2px;font-size:1rem}
+
+/* The chat fills this once it has loaded. */
+[data-chat-slot]:empty{display:none}
+
+/* What is wrong with a field, written under it (lib/fieldErrors.ts). */
+.field-error { margin-top: 0.5rem; color: #8f3212; font-weight: 700; }
+.field-error:empty { display: none; }
+.field[aria-invalid] { border-color: #8f3212; }
+
+/* Windows high contrast takes background colours away, so a filled button needs an edge and a chosen one its own colour. */
+@media (forced-colors: active) {
+  :is(a, button):is([class^="bg-"], [class*=" bg-"]) {
+    border: 2px solid ButtonBorder;
+  }
+  .till-item[aria-pressed="true"] .till-name {
+    text-decoration: underline;
+  }
+}

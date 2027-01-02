@@ -94,12 +94,14 @@ export default function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              {/* The chat puts its link here once it has loaded. */}
+              <li data-chat-slot="text-left text-linen/80 hover:text-linen transition-colors duration-150" />
             </ul>
           </div>
         </div>
 
         {/* Bottom bar - legal */}
-        <div className="flex flex-col items-start gap-4 border-t border-linen/10 py-6 lg:flex-row lg:items-center lg:pr-44 2xl:pr-0 lg:justify-between">
+        <div className="flex flex-col items-start gap-4 border-t border-linen/10 py-6 lg:flex-row lg:items-center lg:justify-between">
           {/* Phones: copyright, then legal links, then back to top - stacked */}
           <div className="contents">
             <span className="font-mono text-eyebrow text-linen/80">

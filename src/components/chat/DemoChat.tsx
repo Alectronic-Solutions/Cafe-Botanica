@@ -1,6 +1,8 @@
 'use client';
 
-import { type CSSProperties, type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type FormEvent, type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { usePathname } from 'next/navigation';
 import styles from './DemoChat.module.css';
 
 /*
@@ -41,9 +43,28 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [footerShows, setFooterShows] = useState(false);
+  const path = usePathname();
+
+  // The same link sits in the footer. While that one is on screen, the tab at the bottom steps aside.
+  useEffect(() => {
+    const watch = new IntersectionObserver(([e]) => setFooterShows(e.isIntersecting && document.activeElement !== launcher.current));
+    const frame = requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>('[data-chat-slot]');
+      setSlot(el);
+      if (el) watch.observe(el);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      watch.disconnect();
+    };
+  }, [path]);
 
   // Phones get a full-screen modal. Bigger screens get a corner panel beside a page that still works.
-  function openChat() {
+  function openChat(e: MouseEvent<HTMLButtonElement>) {
+    opener.current = e.currentTarget;
     const el = dialog.current;
     if (!el || el.open) return;
     if (isPhone()) {
@@ -125,19 +146,23 @@ export function DemoChat({ site, name, note, greeting, starters, base = '', page
 
   return (
     <aside aria-label="Chat" style={theme as CSSProperties}>
-      <button ref={launcher} type="button" className={styles.launcher} hidden={open} onClick={openChat} aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 5h16v11H11l-5 4v-4H4z" />
-        </svg>
-        <span className={styles.word}>Ask a question</span>
+      <button ref={launcher} type="button" className={styles.launcher} hidden={open || footerShows} onClick={openChat} aria-haspopup="dialog">
+        Ask a question
       </button>
+      {slot &&
+        createPortal(
+          <button type="button" className={slot.dataset.chatSlot} onClick={openChat} aria-haspopup="dialog">
+            Ask a question
+          </button>,
+          slot,
+        )}
       <dialog
         ref={dialog}
         className={styles.panel}
         aria-labelledby="demo-chat-title"
         onClose={() => {
           setOpen(false);
-          requestAnimationFrame(() => launcher.current?.focus());
+          requestAnimationFrame(() => opener.current?.focus());
         }}
         onKeyDown={(e) => e.key === 'Escape' && dialog.current?.close()}
       >
